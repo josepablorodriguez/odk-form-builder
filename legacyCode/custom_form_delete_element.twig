@@ -1,0 +1,10 @@
+<div>
+    <div>{{ languages.are_you_sure_to_delete }}</div>
+    <div>{{ element_to_delete }}</div>
+    <div>{{ languages.it_currently_containes }}</div>
+    <div>{{ elements_contained_in_it }}
+    {% for element in elements_contained_in_it %}
+        <div><b>{{ element.name }}</b>: {{ element.number }}</div>
+    {% endfor %}
+    </div>
+</div>

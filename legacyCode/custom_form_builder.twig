@@ -1,0 +1,1646 @@
+{% set active_page = 'framework' %} {% extends 'app.twig' %}
+{% block content %}
+<link rel="stylesheet" type="text/css" href="/assets/styles/validate.css"/>
+<link rel="stylesheet" type="text/css" href="/assets/styles/theme-default.min.css"/> {# validator #}
+<span id="ihub_custom_form_builder_help_list"></span>
+<div id="ihub_custom_form_builder_grow">
+	<div class="ihub-header-extended" id="page_header">
+		<div class="slds-grid">
+			<div class="slds-col slds-has-flexi-truncate">
+				<div class="slds-media slds-no-space slds-grow">
+					<div class="slds-media__figure">
+						<span href="javascript:void(0);" class="slds-icon_container ihub-color-bck-primary" data-ihub-test="true" title="{{ languages.click_me_to_shrink }}">
+							<svg class="slds-icon" aria-hidden="true" >
+								<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/assets/icons/standard-sprite/svg/symbols.svg#lead_list" />
+							</svg>
+						</span>
+					</div> {# object_icon #}
+					<div class="slds-media__body">
+						{% include 'breadcrumbs.twig' %}
+						<h1 class="slds-page-header__title slds-m-right_small slds-align-middle slds-truncate">
+							<span class="ihub-header_object-name">
+							{{ odkCustomForm.name }}
+							</span>
+							<span class="ihub-header_object-pill">
+							{{ languages.build }}
+							</span>
+						</h1>
+					</div> {# object_breadcrumbs #}
+				</div>
+			</div> {# info_area #}
+			<div class="ihub-grid_item_align-center">
+				<div class="ihub-btn_group">
+					<a href="javascript:void(0);" class="ihub-btn ihub-btn_disable ihub-odk-save-draft"
+					   title="{{ languages.save_draft }}"
+					   data-ihub-action="save_draft">
+						<svg class="ihub-btn_icon-medium" aria-hidden="true">
+							<use xmlns:xlink="http://www.w3.org/1999/xlink"
+								 xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#save"></use>
+						</svg>
+						<span data-ihub-text="{{ languages.draft }}"></span>
+					</a> {# save_draft #}
+					<a href="https://odk.san.eco/-/preview/{{ odkCustomForm.preview.enketoId }}"
+					   class="ihub-btn ihub-btn_disable ihub-odk-preview"
+					   target="_blank"
+					   title="{{ languages.preview }}"
+					   data-ihub-action="web_preview">
+						<svg class="ihub-btn_icon-medium" aria-hidden="true">
+							<use xmlns:xlink="http://www.w3.org/1999/xlink"
+								 xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#preview"></use>
+						</svg>
+						<span data-ihub-text="{{ languages.preview }}"></span>
+					</a> {# web_preview #}
+					<a href="javascript:void(0);" class="ihub-btn ihub-btn_neutral ihub-odk-qr-code"
+					   title="{{ languages.qr_code }}"
+					   data-ihub-action="qr_code">
+						<svg class="ihub-btn_icon-medium" aria-hidden="true">
+							<use xlink:href="/assets/icons/z-icons/qrcode2.svg#qrcode"></use>
+						</svg>
+						<span data-ihub-text="{{ languages.qr_code }}"></span>
+					</a> {# qr_code #}
+					<a href="{{ path_for('odk.custom.forms') }}" class="ihub-btn ihub-btn_neutral" title="{{ languages.go_back }}">
+						<svg class="ihub-btn_icon-normal" aria-hidden="true">
+							<use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#level_up"></use>
+						</svg>
+						<span data-ihub-text="{{ languages.go_back }}"></span>
+					</a>
+				</div>
+			</div> {# action_buttons #}
+		</div>
+	</div> {# header #}
+	<article class="ihub-custom-form-builder-container">
+		<div class="ihub-custom-form-builder-main for_ihub-cf-level_one ihub-dragover ihub-custom-form_selected"></div>
+		<div class="ihub-custom-form-builder-side">
+			<div class="ihub-custom-form-builder-panel"></div>
+			<div class="ihub-custom-form-builder-buttons">
+			{% if odkCustomForm.levels >= 1 %}
+				<button class="ihub-btn ihub-btn_neutral" id="level_one" type="button"
+						data-ihub-form-level="1">
+					<svg class="ihub-btn_icon-normal" aria-hidden="true">
+						<use xlink:href="/assets/icons/action-sprite/symbols.svg#new"></use>
+					</svg> {{ odkCustomForm.level_one }}</button>
+				{# <a href="javascript:void(0);" id="level_one" class="ihub-btn ihub-btn_neutral"
+				   data-ihub-level="1">{{ languages.add }} {{ odkCustomForm.level_one }}</a>{#  #}
+			{% endif %}
+			{% if odkCustomForm.levels >= 2 %}
+				<button class="ihub-btn ihub-btn_neutral" id="level_two" type="button"
+						data-ihub-form-level="2">
+					<svg class="ihub-btn_icon-normal" aria-hidden="true">
+						<use xlink:href="/assets/icons/action-sprite/symbols.svg#new"></use>
+					</svg> {{ odkCustomForm.level_two }}</button>
+				{# <a href="javascript:void(0);" id="level_two" class="ihub-btn ihub-btn_neutral ihub-btn_disable"
+				   data-ihub-level="2">{{ languages.add }} {{ odkCustomForm.level_two }}</a>{#  #}
+			{% endif %}
+			{% if odkCustomForm.levels >= 3 %}
+				<button class="ihub-btn ihub-btn_neutral" id="level_three" type="button"
+						data-ihub-form-level="3">
+					<svg class="ihub-btn_icon-normal" aria-hidden="true">
+						<use xlink:href="/assets/icons/action-sprite/symbols.svg#new"></use>
+					</svg> {{ odkCustomForm.level_three }}</button>
+				{# <a href="javascript:void(0);" id="level_three" class="ihub-btn ihub-btn_neutral ihub-btn_disable"
+				   data-ihub-level="3">{{ languages.add }} {{ odkCustomForm.level_three }}</a>{#  #}
+			{% endif %}
+			{% if odkCustomForm.levels >= 4 %}
+				<button class="ihub-btn ihub-btn_neutral" id="level_four" type="button"
+						data-ihub-form-level="4">
+					<svg class="ihub-btn_icon-normal" aria-hidden="true">
+						<use xlink:href="/assets/icons/action-sprite/symbols.svg#new"></use>
+					</svg> {{ odkCustomForm.level_four }}</button>
+				{# <a href="javascript:void(0);" id="level_four" class="ihub-btn ihub-btn_neutral ihub-btn_disable"
+				   data-ihub-level="4">{{ languages.add }} {{ odkCustomForm.level_four }}</a>{#  #}
+			{% endif %}
+				<button class="ihub-btn ihub-btn_neutral" id="question" type="button"
+						data-ihub-form-level="0">
+					<svg class="ihub-btn_icon-normal" aria-hidden="true">
+						<use xlink:href="/assets/icons/action-sprite/symbols.svg#new"></use>
+					</svg> {{ odkCustomForm.indicator }}</button>
+				{# <a href="javascript:void(0);" id="question" class="ihub-btn ihub-btn_neutral {% if odkCustomForm.levels > 0 %}ihub-btn_disable{% endif %}"
+				   data-ihub-level="0" style="height: 2rem;">{{ languages.add }} {{ odkCustomForm.indicator }}</a>{#  #}
+			</div>
+		</div>
+	</article>
+</div>
+<template id="lvl_one_temp">
+	<div>
+		<div class="ihub-cf-level_one" draggable="false">
+			<span class="ihub-cf-close-btn" data-ihub-element="{{ odkCustomForm.level_one }}"></span>
+			<input id="" class="ihub-cf-toggle" type="checkbox" checked >
+			<label for="" class="ihub-cf-lbl-toggle ihub-cf-lbl-l_one"></label>
+			<span class="ihub-cf-element-data">
+				<span class="ihub-cf-level-code" data-ihub-type="text" data-ihub-name="{{ languages.code }}"></span>
+				<div class="ihub-cf-level_one_title" data-ihub-type="text" data-ihub-name="{{ languages.title }}">[ {{ languages.add }} {{ languages.title }} ({{ odkCustomForm.level_one }}) ]</div>
+			</span>
+			<div class="ihub-cf-level_collapsible-content for_ihub-cf-level_two ihub-dragover"></div>
+		</div>
+	</div>
+</template>
+<template id="lvl_two_temp">
+	<div>
+		<div class="ihub-cf-level_two" draggable="false">
+			<span class="ihub-cf-close-btn" data-ihub-element="{{ odkCustomForm.level_two }}"></span>
+			<input id="" class="ihub-cf-toggle" type="checkbox" checked>
+			<label for="" class="ihub-cf-lbl-toggle ihub-cf-lbl-l_two"></label>
+			<span class="ihub-cf-element-data">
+				<span class="ihub-cf-level-code" data-ihub-type="text" data-ihub-name="{{ languages.code }}"></span>
+				<div class="ihub-cf-level_two_title" data-ihub-type="text" data-ihub-name="{{ languages.title }}">[ {{ languages.add }} {{ languages.title }} ({{ odkCustomForm.level_two }}) ]</div>
+			</span>
+			<div class="ihub-cf-level_collapsible-content for_ihub-cf-level_three ihub-dragover"></div>
+		</div>
+	</div>
+</template>
+<template id="lvl_three_temp">
+	<div>
+		<div class="ihub-cf-level_three" draggable="false">
+			<span class="ihub-cf-close-btn" data-ihub-element="{{ odkCustomForm.level_three }}"></span>
+			<input id="" class="ihub-cf-toggle" type="checkbox" checked>
+			<label for="" class="ihub-cf-lbl-toggle ihub-cf-lbl-l_three"></label>
+			<span class="ihub-cf-element-data">
+				<span class="ihub-cf-level-code" data-ihub-type="text" data-ihub-name="{{ languages.code }}"></span>
+				<div class="ihub-cf-level_three_title" data-ihub-type="text" data-ihub-name="{{ languages.title }}">[ {{ languages.add }} {{ languages.title }} ({{ odkCustomForm.level_three }}) ]</div>
+			</span>
+			<div class="ihub-cf-level_collapsible-content for_ihub-cf-level_four ihub-dragover"></div>
+		</div>
+	</div>
+</template>
+<template id="lvl_four_temp">
+	<div>
+		<div class="ihub-cf-level_four" draggable="false">
+			<span class="ihub-cf-close-btn" data-ihub-element="{{ odkCustomForm.level_four }}"></span>
+			<input id="" class="ihub-cf-toggle" type="checkbox" checked>
+			<label for="" class="ihub-cf-lbl-toggle ihub-cf-lbl-l_four"></label>
+			<span class="ihub-cf-element-data">
+				<span class="ihub-cf-level-code" data-ihub-type="text" data-ihub-name="{{ languages.code }}"></span>
+				<div class="ihub-cf-level_four_title"
+					  data-ihub-type="text"
+					  data-ihub-name="{{ languages.title }}">[ {{ languages.add }} {{ languages.title }} ({{ odkCustomForm.level_four }}) ]</div>
+			</span>
+			<div class="ihub-cf-level_collapsible-content for_ihub-cf-question ihub-dragover"></div>
+		</div>
+	</div>
+</template>
+<template id="question_temp">
+	<div class="ihub-cf-question" draggable="true">
+		<span class="ihub-cf-close-btn" data-ihub-element="{{ odkCustomForm.indicator }}"></span>
+		<span class="ihub-cf-element-data">
+			<span class="ihub-cf-level-code" data-ihub-type="text" data-ihub-name="{{ languages.unique_identifier }}"
+				  data-odk-name=""
+				  data-odk-attribute="data-odk-name"></span> {# code #}
+			<div class="ihub-cf-level_question_title" data-ihub-type="text" data-ihub-name="{{ languages.title }}"
+				  data-odk-label=""
+				  data-odk-attribute="data-odk-label">[ {{ languages.add }} {{ languages.title }} ({{ odkCustomForm.indicator }}) ]</div> {# title #}
+			<span class="ihub-hide" data-ihub-type="text" data-ihub-name="{{ languages.hint }}"
+				  data-odk-hint="-"
+				  data-odk-attribute="data-odk-hint">[ {{ languages.add }} {{ languages.hint }} ({{ odkCustomForm.indicator }}) ]</span> {# hint #}
+			<span class="ihub-hide" data-ihub-type="select" data-ihub-name="{{ languages.data_type }}"
+				  data-odk-attribute="data-odk-data-type"
+				  data-odk-data-type="string"
+				  data-odk-set="false"
+				  data-odk-hidden="false">
+			</span> {# data_type #}
+			<span class="ihub-hide" data-ihub-type="select" data-ihub-name="{{ languages.input_type }}"
+				  data-odk-input-type="type_in"
+				  data-odk-attribute="data-odk-input-type"
+				  data-odk-input-type-old="type_in"
+				  data-odk-set="false"
+				  data-odk-hidden="false">
+			</span> {# input_type #}
+			<span class="ihub-hide" data-ihub-type="select" data-ihub-name="{{ languages.select_one }}"
+				  data-odk-attribute="data-odk-select-one"
+				  data-odk-select-one=""
+				  data-odk-set="false"
+				  data-odk-hidden="true">
+			</span> {# single_choice #}
+			<span class="ihub-hide" data-ihub-type="select" data-ihub-name="{{ languages.select_multiple }}"
+				  data-odk-attribute="data-odk-select-multiple"
+				  data-odk-select-multiple=""
+				  data-odk-set="false"
+				  data-odk-hidden="true">
+			</span> {# multiple_choice #}
+			<span class="ihub-hide" data-ihub-type="toggle_switch" data-ihub-name="{{ languages.required_field }}"
+				  data-odk-attribute="data-odk-required"
+				  data-odk-required="true"
+				  data-odk-required-message="{{ languages.sorry_answer_is_required }}"
+				  data-odk-hidden="false">
+			</span> {# required #}
+			{#<span class="ihub-hide" data-ihub-type="toggle_switch" data-ihub-name="{{ languages.relevant_field }}"
+				  data-odk-attribute="data-odk-relevant"
+				  data-odk-relevant="false"
+				  data-odk-hidden="false">
+			</span> {# relevant #}
+			<span class="ihub-hide" data-ihub-type="toggle_switch" data-ihub-name="{{ languages.read_only }}"
+				  data-odk-attribute="data-odk-readonly"
+				  data-odk-readonly="false"
+				  data-odk-hidden="false">
+			</span> {# readonly #}
+		</span>
+	</div>
+</template>
+<template id="ihub-info-tooltip">
+	<span class="">
+		<svg class="slds-icon slds-icon_x-small slds-icon-text-default" >
+			<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#info"/>
+		</svg>
+	</span>
+</template>
+<template id="input_text">
+	<div class="ihub-form-element">
+		<label class="ihub-form-element_label" for="text"></label>
+		<div class="ihub-inline-input_ ihub-grid">
+			<input type="text" class="ihub-input ihub-cf-input-text" id="text" value="">
+		</div>
+	</div>
+</template>
+<template id="input_textarea">
+	<div class="ihub-form-element">
+		<label class="ihub-form-element_label" for="textarea"></label>
+		<div class="ihub-inline-input_ ihub-grid">
+			<textarea class="ihub-input ihub-cf-input-text" id="textarea" value=""></textarea>
+		</div>
+	</div>
+</template>
+<template id="input_select">
+	<div class="ihub-form-element ihub-custom-select-odk">
+		<label class="ihub-form-element_label" for="select"></label>
+		<div class="ihub-inline-input_ ihub-grid">
+			<select class="ihub-input ihub-cf-input-select" id="select"></select>
+		</div>
+	</div>
+</template>
+<template id="input_toggle_switch">
+	<div class="ihub-form-element ihub-toggle-switch-group">
+		<div class="ihub-toggle-switch" data-ihub-label="">
+			<label for="" class="ihub-toggle-label ihub-toggle-label_40pr">
+				<input type="checkbox" class="ihub-toggle-checkbox" id="">
+				<div class="ihub-toggle-body-pill"
+					 data-ihub-checked="{{ languages.yes }}"
+					 data-ihub-unchecked="{{ languages.no }}"></div>
+			</label>
+		</div>
+	</div>
+</template>
+<script src="/assets/scripts/odk-xform-handler/script.js" type="module" defer></script> {# odk_Xform_handler #}
+<script src="/assets/scripts/tippy.all.min.js"></script> {# tippy_tooltip #}
+<script>
+	const INPUT_DATA_JSON = {% if input_data_json %}{{ input_data_json | raw }}{% else %} null {% endif %};
+	//console.log('inputDataJSON:', INPUT_DATA_JSON);
+</script>
+<script type="text/javascript">
+$(function () {
+	//VARS
+	const xmlParams = {
+		debug: true,
+		odkXformString: `{{ odkCustomForm.xml | raw }}`,
+		id: `{{ odkCustomForm.rid }}`,
+		version: `{{ odkCustomForm.version }}`,
+		title: `{{ odkCustomForm.name}}`,
+		levels: {{ odkCustomForm.levels }},
+	};
+	//console.log('xmlParams:', xmlParams);
+	let counter = 0,
+		counters = {
+			levelOne: 0,
+			levelTwo: 0,
+			levelThree: 0,
+			levelFour: 0,
+			question: 0,
+		},
+		debug = true;
+	//EVENTS
+	document.querySelector('#question').addEventListener('click', ()=>{
+		const appended = appendDraggableElementOnclick({
+			containerClass: `{{ odkCustomForm.questionContainer }}`,
+			elementClass: 'ihub-cf-question',
+			templateId: 'question_temp',
+			dragover: false,
+		});
+
+		odkXform.addQuestion(appended);
+		enableSaveBtn();
+		const modifiedXmlString = odkXform.getXFormString();
+		//console.log('modifiedXmlString:', modifiedXmlString);
+	});
+	document.querySelector('#level_one')?.addEventListener('click', ()=>{
+		const appended = appendDraggableElementOnclick({
+			containerClass: 'ihub-custom-form-builder-main',
+			elementClass: 'ihub-cf-level_one',
+			templateId: 'lvl_one_temp',
+			dragover: true,
+		});
+		if(appended) {
+			try {
+				odkXform.addGroup(appended);
+				document.querySelector('#level_two').classList.remove('ihub-btn_disable');
+				enableSaveBtn();
+			}
+			catch (err) {
+				console.warn('error:', err.message);
+				document.querySelector('#question').classList.remove('ihub-btn_disable');
+			}
+		}
+	});
+	document.querySelector('#level_two')?.addEventListener('click', ()=>{
+		const appended = appendDraggableElementOnclick({
+			containerClass: 'ihub-cf-level_one',
+			elementClass: 'ihub-cf-level_two',
+			templateId: 'lvl_two_temp',
+			dragover: true,
+		});
+		if(appended)
+			try {
+				odkXform.addGroup(appended);
+				document.querySelector('#level_three').classList.remove('ihub-btn_disable');
+				enableSaveBtn()
+			}
+			catch(err){
+				console.warn('error:', err.message);
+				document.querySelector('#question').classList.remove('ihub-btn_disable');
+			}
+	});
+	document.querySelector('#level_three')?.addEventListener('click', ()=>{
+		const appended = appendDraggableElementOnclick({
+			containerClass: 'ihub-cf-level_two',
+			elementClass: 'ihub-cf-level_three',
+			templateId: 'lvl_three_temp',
+			dragover: true,
+		});
+		if(appended)
+			try {
+				odkXform.addGroup(appended);
+				document.querySelector('#level_four').classList.remove('ihub-btn_disable');
+				//enable Save Draft btn
+				document.querySelector('.ihub-odk-save-draft').classList.remove('ihub-btn_disable');
+				document.querySelector('.ihub-odk-save-draft').classList.add('ihub-btn_neutral');
+			}
+			catch(err){
+				console.warn('error:', err.message);
+				document.querySelector('#question').classList.remove('ihub-btn_disable');
+			}
+	});
+	document.querySelector('#level_four')?.addEventListener('click', ()=>{
+		const appended = appendDraggableElementOnclick({
+			containerClass: 'ihub-cf-level_three',
+			elementClass: 'ihub-cf-level_four',
+			templateId: 'lvl_four_temp',
+			dragover: true,
+		});
+		if(appended)
+			try {
+				odkXform.addGroup(appended);
+				document.querySelector('#question').classList.remove('ihub-btn_disable');
+				enableSaveBtn();
+			}
+			catch(err){
+				console.warn('error:', err.message);
+				document.querySelector('#question').classList.remove('ihub-btn_disable');
+			}
+	});
+	document.querySelector('a[data-ihub-action="save_draft"]').addEventListener('click', (e)=>{
+		e.stopPropagation();
+		const data_ = {
+			rid: '{{ odkCustomForm.rid }}',
+			xml: encodeURI(odkXform.getXFormString()),
+		};
+
+		//disable Save Draft btn
+		document.querySelector('.ihub-odk-save-draft').classList.remove('ihub-btn_neutral');
+		document.querySelector('.ihub-odk-save-draft').classList.add('ihub-btn_disable');
+
+		$.ajax({
+			url: `{{ path_for('odk.custom.form.build.save') }}`,
+			type: "POST",
+			data: data_,
+			success: function(data) {
+				notiToast_conf.type = 'success';
+				notiToast_conf.theme = 'light';
+				notiToast_conf.autoClose = 3000;
+				notiToast_conf.canClose = true;
+				notiToast_conf.showProgressBar = true;
+				notiToast_conf.pauseOnHover = true;
+				notiToast_conf.animation = {"type": "slide", "duration_ms": "800"}
+				notiToast_conf.html = '{{ languages.custom_form_draft_saved | replace({'%FORM_NAME%': odkCustomForm.name}) | raw }}';
+				window.showNotiToast(notiToast_conf);
+				//enable Preview btn
+				document.querySelector('.ihub-odk-preview').classList.add('ihub-btn_neutral');
+				document.querySelector('.ihub-odk-preview').classList.remove('ihub-btn_disable');
+			},
+			error: function(xhr, status, error) {
+				console.error("Error saving data: " + error);
+
+				notiToast_conf.type = 'error';
+				notiToast_conf.theme = 'light';
+				notiToast_conf.autoClose = 3000;
+				notiToast_conf.canClose = true;
+				notiToast_conf.showProgressBar = true;
+				notiToast_conf.pauseOnHover = true;
+				notiToast_conf.animation = {"type": "slide", "duration_ms": "800"}
+				notiToast_conf.html = '{{ languages.custom_form_draft_error_on_save | replace({'%FORM_NAME%': odkCustomForm.name}) | raw }}';
+				window.showNotiToast(notiToast_conf);
+				//enable Dave Draft btn
+				document.querySelector('.ihub-odk-save-draft').classList.remove('ihub-btn_disable');
+				document.querySelector('.ihub-odk-save-draft').classList.add('ihub-btn_neutral');
+			}
+		});
+	});
+	document.querySelector('a[data-ihub-action="web_preview"]').addEventListener('click', (e)=>{
+		e.stopPropagation();
+		//disable Preview btn
+		document.querySelector('.ihub-odk-preview').classList.remove('ihub-btn_neutral');
+		document.querySelector('.ihub-odk-preview').classList.add('ihub-btn_disable');
+
+	});
+	document.querySelector('a[data-ihub-action="qr_code"]').addEventListener('click', (e)=>{
+		e.stopPropagation();
+
+		const params = {
+			object: 'odk_qr_code',
+			url: '{{ path_for('odk.custom.form.qr', {'scheme_rid': odkCustomForm.rid }) }}?project={{ odkCustomForm.odk_builder_project }}',
+			header_title: `{{ languages.odk_collect_qr_code }}`,
+			{# sub_header_title: '{{ languages.it_currently_contains }}',{#  #}
+			{# delete_btn: true, delete_btn_text: '{{ languages.delete }}', {#  #}
+			{# delete_classes: 'ihub-delete', {#  #}
+			//content: message,
+		};
+		iHub_OpenModal(params);
+
+	});
+	document.querySelector('.ihub-dragover').addEventListener('dragover', (e)=>{
+		e.preventDefault();
+		const draggingElement = document.querySelector('.ihub-dragging'),
+				draggingElementClass = draggingElement.classList[0];
+		if(e.target.classList.contains('ihub-dragover') &&
+			e.target.classList.contains(`for_${ draggingElementClass }`)){
+			if(!e.target.classList.contains(draggingElementClass)){
+				const closestAfterElement = iHub_GetClosestAfterElementOnDrag({
+					elementClass: draggingElementClass,
+					container: e.target,
+					yPosition: e.clientY,
+				});
+				if(undefined === closestAfterElement){
+					e.target.appendChild(draggingElement);
+					odkXform.setNodeRelocation({
+						toMoveNodeId: draggingElement.id,
+						containerId: e.target.parentNode.id,
+					});
+				}else{
+					e.target.insertBefore(draggingElement, closestAfterElement);
+					odkXform.setNodeRelocation({
+						toMoveNodeId: draggingElement.id,
+						closestNodeId: closestAfterElement.id,
+						containerId: e.target.parentNode.id,
+					});
+				}
+			}
+		}
+	});
+	document.querySelector('span[data-ihub-test="true"]').addEventListener('click', (e)=>{
+		e.stopPropagation();
+		const grow = document.querySelector('#ihub_custom_form_builder_grow'),
+				header = grow.children[0],
+				article = grow.children[1];
+
+		if(!header.classList.contains('ihub-header-shrink')){
+			//runs on the first click to shrink the header
+			header.setAttribute('style', `max-height: ${ header.offsetHeight }px`);
+			header.setAttribute('data-ihub-max-height', header.offsetHeight);
+			article.setAttribute('data-ihub-height', article.getAttribute('style'));
+			header.classList.add('ihub-header-going');
+			header.classList.add('ihub-header-shrink');
+			article.classList.add('ihub-builder-shrink');
+			header.querySelector('.ihub-btn_group').classList.add('ihub-hide');
+		}
+		else{
+			//runs on the second click to expand the header
+			header.classList.add('ihub-header-returning');
+			header.querySelector('.ihub-btn_group-vert').classList.add('ihub-hide');
+			header.classList.remove('ihub-header-tall');
+		}
+	});
+	document.querySelector('.ihub-custom-form-builder-main')?.addEventListener('click', (e)=>{
+		e.stopPropagation();
+		selectElementOnClick({
+			elementClass: e.target.classList.item(0),
+			currentElement: e.target,
+		});
+	});
+	document.querySelector('div.ihub-header-extended').addEventListener('transitionend', (e)=>{
+		e.stopPropagation();
+		const grow = document.querySelector('#ihub_custom_form_builder_grow'),
+			header = grow.children[0],
+			article = grow.children[1];
+
+		if(e.target.classList.contains('ihub-header-going')){
+			if(!e.target.classList.contains('ihub-header-tall')){
+				//runs after the HEADER transitioned width to small
+				header.setAttribute('style', 'margin-bottom: 0;');
+				header.setAttribute('style', 'position: absolute;');
+				header.querySelector('.ihub-btn_group').classList.add('ihub-btn_group-vert');
+				header.querySelector('.ihub-btn_group').classList.remove('ihub-btn_group');
+				header.classList.add('ihub-header-tall');
+			}
+			else{
+				//runs after the HEADER transitioned height to tall
+				header.querySelector('.ihub-btn_group-vert').classList.remove('ihub-hide');
+				header.setAttribute('style', 'position: relative;');
+				article.classList.remove('ihub-builder-shrink');
+				grow.classList.add('ihub-grow');
+				window.dispatchEvent(new Event('resize'));
+				header.classList.remove('ihub-header-going');
+			}
+		}
+		if(e.target.classList.contains('ihub-header-returning')){
+			if(e.target.classList.contains('ihub-header-shrink')){
+				//runs after the HEADER transitioned height to short
+				header.querySelector('.ihub-btn_group-vert').classList.add('ihub-btn_group');
+				header.querySelector('.ihub-btn_group-vert').classList.remove('ihub-btn_group-vert');
+				header.setAttribute('style', '');
+				header.classList.remove('ihub-header-shrink');
+				grow.classList.remove('ihub-grow');
+				window.dispatchEvent(new Event('resize'));
+			}
+			else{
+				//runs after the HEADER transitioned width to long
+				header.querySelector('.ihub-btn_group').classList.remove('ihub-hide');
+				header.classList.remove('ihub-header-returning');
+			}
+		}
+	});
+	$(document).on('updatexml', (e)=>{
+		if(debug) console.group('UPDATEXML:', e.target);
+		const elementSelected = document.querySelector('.ihub-custom-form_selected > .ihub-cf-element-data');
+		let hiddenAttribute;
+
+		if(undefined === e.target.dataset['odkAttribute'] || null === e.target.dataset['odkAttribute'])
+			hiddenAttribute = elementSelected.querySelector(`[data-ihub-name="${ e.target.dataset['ihubName'] }"]`);
+		else
+			hiddenAttribute = elementSelected.querySelector(`[data-odk-attribute="${ e.target.dataset['odkAttribute'] }"]`);
+
+		let identifier,
+			optionSet = e.target.dataset['odkAttribute'],
+			optionIndex = hiddenAttribute.getAttribute(e.target.dataset['odkAttribute']),
+			options = [],
+			params ={};
+
+		if(elementSelected.parentNode['classList'].contains('ihub-cf-question')){
+			identifier = 'question';
+			params = {
+				questionId: elementSelected.parentNode['id'],
+				groupId: elementSelected.parentNode.parentNode.parentNode['id'],
+				hint: elementSelected.querySelector(`[data-odk-attribute="data-odk-hint"]`).dataset['odkHint'],
+				dataType: elementSelected.querySelector(`span[data-odk-attribute="data-odk-data-type"]`).dataset['odkDataType'],
+				inputType: elementSelected.querySelector(`span[data-odk-attribute="data-odk-input-type"]`).dataset['odkInputType'],
+				inputTypeOld: elementSelected.querySelector(`span[data-odk-attribute="data-odk-input-type"]`).dataset['odkInputTypeOld'],
+				options: [],
+			};
+		}
+		else{
+			identifier = elementSelected.parentNode['classList'].item(0).substring(
+					14, elementSelected.parentNode['classList'].item(0).length);
+			params = {
+				groupId: elementSelected.parentNode['id'],
+			};
+		}
+		params['code'] = elementSelected.querySelector(`span.ihub-cf-level-code`).innerHTML;
+		params['title'] = elementSelected.querySelector(`span.ihub-cf-level_${ identifier }_title`).innerHTML
+
+		if(identifier === 'question'){
+			if(INPUT_DATA_JSON?.[optionSet]?.[optionIndex]?.['items']?.length > 0){
+				$.ajax({
+					url: `{{ path_for('ajax.odk.options', {'category': 'item', 'items': ''}) }}${ INPUT_DATA_JSON[optionSet][optionIndex]['items'] }`,
+					type: 'GET',
+					//data: options,
+					//this values have to be sent as false
+					cache: false,
+					processData: false,
+					contentType: false
+				}).done(function(b){
+					//console.log('AJAX B:', b);
+					if (b['result'] === "success") {
+						params.options = b.items;
+						params.optionIndex = optionIndex;
+						//console.log('AJAX ITEMS:', b.items);
+						//console.log('AJAX PARAMS:', params);
+						odkXform.editQuestion(params);
+						console.log('ajax:', odkXform.getXFormString());
+					}
+				}).fail(function(){
+					//console.log('AJAX FAILED');
+				}); {##}
+			}
+			else{
+				odkXform.editQuestion(params);
+			}
+			if(e.target.dataset['odkAttribute'] === 'data-odk-input-type'){
+				hiddenAttribute.setAttribute(
+					'data-odk-input-type-old',
+					hiddenAttribute.getAttribute('data-odk-input-type'));
+			}
+		}
+		else{
+			odkXform.editGroup(params);
+		}
+		console.log(odkXform.getXFormString());
+		if(debug) console.groupEnd();
+	});
+	$(document).on('click' , '.ihub-delete', (e)=>{
+		let elementId = e.target.getAttribute('data-ihub-target-id'),
+			elementToDelete = document.querySelector(`#${elementId}`),
+			element = (elementToDelete.classList.contains('ihub-cf-question'))?'q': 'g';
+
+		document.querySelector('.ihub-custom-form_selected').classList.remove('ihub-custom-form_selected');
+
+		if(elementToDelete.classList.contains('ihub-cf-level_one')) {
+			elementToDelete.parentNode.dispatchEvent(new Event('click'));
+		}
+		else {
+			elementToDelete.parentNode.parentNode.dispatchEvent(new Event('click'));
+		}
+		//delete on XML
+		odkXform.deleteNode({'elementId': elementId, 'element': element });
+		//delete on HTML
+		elementToDelete.remove();
+
+		enableSaveBtn();
+		iHub_CloseModal();
+	});
+	$(document).on('keyup' , '.ihub-cf-input-text', (e)=>{
+		const elementSelected = document.querySelector('.ihub-custom-form_selected > .ihub-cf-element-data');
+		e.stopPropagation();
+		elementSelected.querySelector(`span[data-ihub-name="${ e.target.dataset['ihubName'] }"]`).
+			innerHTML = e.target.value;
+		elementSelected.querySelector(`span[data-ihub-name="${ e.target.dataset['ihubName'] }"]`).
+			setAttribute(`${ e.target.dataset['odkAttribute'] }`, e.target.value);
+	});
+	$(document).on('click' , '.ihub-cf-input-select', (e)=>{
+		debug = (e.target.id === 'input_select_14');
+		if(debug) console.group(`CLICK ${ e.target.id }`);
+		const originalSelect = e.target,
+			index = originalSelect.dataset['odkAttribute'],
+			elementSelected = document.querySelector('.ihub-custom-form_selected > .ihub-cf-element-data'),
+			elementSelectedHiddenAttribute =
+				elementSelected.querySelector(`span[data-ihub-name="${ originalSelect.dataset['ihubName'] }"]`);
+		if(debug) {
+			console.log('originalSelect:', originalSelect);
+			console.log('index:', index);
+			console.log('hiddenAttribute:', elementSelectedHiddenAttribute)
+			console.log('options PRE:', originalSelect.childElementCount);
+		}
+		//original Select
+		if(originalSelect.childElementCount === 1){
+			if(debug) console.log(`constructing the <option></option> for ${ originalSelect.id }`);
+			for (const option in INPUT_DATA_JSON[index]) {
+				let value_ = INPUT_DATA_JSON[index][option]['value'],
+					short_ = INPUT_DATA_JSON[index][option]['short'],
+					label_ = INPUT_DATA_JSON[index][option]['label'];
+				//console.log('value:', value, "original:", originalSelect['value']);
+				//this "if" MUST be "==" instead of "===" because numbers came as text.
+				if (value_ == originalSelect['value'])
+					originalSelect.innerHTML +=
+						`<option value="${value_}" selected="selected">${short_}</option>`;
+				else {
+					if (short_ === label_)
+						originalSelect.innerHTML +=
+							`<option value="${value_}" data-tooltip="false">${short_}</option>`;
+					else
+						originalSelect.innerHTML +=
+							`<option value="${value_}" data-tooltip="true">${short_}</option>`;
+				}
+			}
+
+			originalSelect.classList.add('ihub-hide');
+			originalSelect.dataset['odkSet'] = 'true';
+			elementSelectedHiddenAttribute.dataset['odkSet'] = 'true';
+			elementSelectedHiddenAttribute.dataset['odkHidden'] = 'false';
+			if(debug){
+				console.log(`ATTRIBUTE for ${ originalSelect.id }:`, originalSelect.dataset['odkAttribute']);
+				console.log(`ATTRIBUTE for hiddenAttribute: ${ elementSelectedHiddenAttribute.dataset['odkAttribute'] }`);
+				console.log(`VALUE for hiddenAttribute: ${ elementSelectedHiddenAttribute.getAttribute(originalSelect.dataset['odkAttribute']) }`);
+			}
+		}
+		if(debug) {
+			console.log('<option></option> constructed');
+			console.log('options POST:', originalSelect.childElementCount);
+		}
+		//run ONLY if Custom Select doesn't exist
+		if(!originalSelect.parentNode.classList.contains('select')){
+			const customSelect = document.createElement('div'),
+				customOptionsContainer = document.createElement('ul');
+
+			if(debug){
+				console.log(`constructing Custom Select for ${ e.target.id }`);
+				console.log('hidden Attribute:', elementSelectedHiddenAttribute);
+			}
+
+			originalSelect.parentNode.classList.add('select', 'ihub-input');
+			//Custom Select
+			customSelect.innerText = originalSelect.dataset['odkValue'];
+			customSelect.classList.add('ihub-custom-select');
+			customSelect.setAttribute('data-odk-id', originalSelect.id);
+			customSelect.setAttribute('data-ihub-name', originalSelect.dataset['ihubName']);
+			customSelect.setAttribute('data-odk-attribute', originalSelect.dataset['odkAttribute']);
+			//clicking inside the Custom Select
+			customSelect.addEventListener('click', (cs_e)=>{
+				cs_e.stopPropagation();
+				if(customSelect.classList.contains('active')){
+					customSelect.classList.remove('active');
+					customOptionsContainer.classList.add('ihub-hide');
+				}
+				else{
+					customSelect.classList.add('active');
+					customOptionsContainer.classList.remove('ihub-hide');
+				}
+			});
+			//clicking outside the Custom Select
+			document.addEventListener('click', ()=>{
+				customSelect.classList.remove('active');
+				customOptionsContainer.classList.add('ihub-hide');
+			});
+			//append Custom Select after the Original Select
+			originalSelect.parentNode.appendChild(customSelect);
+			if(debug) {
+				console.log('"Click" EVENT Added to "Custom Select" to show the Custom Options Container list');
+				console.log('"Click" EVENT Added to "DOM" to hide the Custom Options Container list');
+				console.log('Custom Select constructed');
+				console.log('constructing Custom Options Container');
+			}
+			//Custom Options Container
+			customOptionsContainer.classList.add('ihub-custom-select-options', 'ihub-hide');
+			//append Options Container after Custom Select
+			customSelect.parentNode.appendChild(customOptionsContainer);
+			if(debug) {
+				console.log('Custom Options Container constructed');
+				console.log('constructing Custom Options');
+			}
+			//Custom Options
+			for (let i = 0; i < originalSelect.childElementCount; i++) {
+				const customOption = document.createElement('li');
+
+				customOption.innerText = originalSelect.children[i].innerText;
+				customOption.setAttribute('rel', originalSelect.children[i].value);
+				customOption.setAttribute('index', `${ i }`);
+				customOption.setAttribute('data-tooltip', originalSelect.children[i].dataset.tooltip);
+
+				customOption.addEventListener('mouseleave', ()=>{
+					const helpList = document.querySelector('#ihub_custom_form_builder_help_list');
+
+					helpList.setAttribute('data-ihub-short-title', '');
+					helpList.setAttribute('data-ihub-short-list', '');
+					helpList.classList.remove('ihub-cf-help-list');
+				}); //handles hiding the tooltip
+				customOption.addEventListener('mouseover', (liOp_e)=>{
+					const helpList = document.querySelector('#ihub_custom_form_builder_help_list');
+					if (liOp_e.target.getAttribute('data-tooltip') === 'true') {
+						let title_index =
+								liOp_e.target.parentNode.parentNode.querySelector('.ihub-custom-select').dataset['odkAttribute'],
+							title_value = liOp_e.target.getAttribute('rel'),
+							tooltipTitle = `--${ INPUT_DATA_JSON[title_index][title_value]['short'] }--`,
+							tooltipList = INPUT_DATA_JSON[title_index][title_value]['label'];
+
+						helpList.setAttribute('data-ihub-short-title', tooltipTitle);
+						helpList.setAttribute('data-ihub-short-list', tooltipList);
+						helpList.classList.add('ihub-cf-help-list');
+					}
+				}); //handles showing the tooltip
+				customOption.addEventListener('click', (liOp_e)=>{
+					debug = true;
+					if(debug) console.group('CUSTOM OPTION clicked');
+					liOp_e.stopPropagation();
+					//this removes the tooltip if a tooltip was displayed
+					customOption.dispatchEvent(new Event('mouseleave'));
+
+					customSelect.innerText = liOp_e.target.innerText;
+					customSelect.classList.remove('active');
+
+					originalSelect.getElementsByTagName('option')[i].selected = true;
+					$(originalSelect).trigger('change'); // has to be JQuery
+
+					customOptionsContainer.classList.add('ihub-hide');
+
+					try{
+						const current = { select_one: 'select-one', select_multiple: 'select-multiple', },
+							opposite = { select_one: 'select-multiple', select_multiple: 'select-one', },
+							originalCurrentSelect = document.querySelector('.ihub-custom-form-builder-side').
+								querySelector(`[data-odk-${ current[ liOp_e.target.getAttribute('rel') ] }]`),
+							originalOppositeSelect = document.querySelector('.ihub-custom-form-builder-side').
+								querySelector(`[data-odk-${ opposite[ liOp_e.target.getAttribute('rel') ] }]`);
+
+						if(null !== originalCurrentSelect && undefined !== originalCurrentSelect){
+							$(originalCurrentSelect).trigger('click'); // has to be JQuery
+
+							const customCurrentSelect = document.querySelector('.ihub-custom-form-builder-side').
+									querySelector(`.ihub-custom-select[data-odk-id="${ originalCurrentSelect.id }"]`),
+								customOppositeSelect = document.querySelector('.ihub-custom-form-builder-side').
+									querySelector(`.ihub-custom-select[data-odk-id="${ originalOppositeSelect.id }"]`);
+
+							if(null !== customCurrentSelect && undefined !== customCurrentSelect) {
+								elementSelectedHiddenAttribute.setAttribute(
+										`${ customSelect.dataset.odkAttribute }`,
+										liOp_e.target.getAttribute('rel')
+								);
+
+								customCurrentSelect.parentNode.parentNode.parentNode['classList'].remove('ihub-hide');
+								if(null !== customOppositeSelect) {
+									const elementSelectedOppositeHiddenAttribute =
+											elementSelected.querySelector(`span[data-ihub-name="${ originalOppositeSelect.dataset['ihubName'] }"]`);
+									originalOppositeSelect.setAttribute('data-odk-set', 'false');
+									originalOppositeSelect.setAttribute('data-odk-hidden', 'true');
+									originalOppositeSelect.setAttribute('data-odk-value', '{{ languages.please_select }}');
+
+									customOppositeSelect.innerText = '{{ languages.please_select }}';
+									customOppositeSelect.parentNode.parentNode['classList'].add('ihub-hide');
+
+									elementSelectedOppositeHiddenAttribute.dataset.odkHidden = 'true';
+									elementSelectedOppositeHiddenAttribute.setAttribute(
+										`${ customOppositeSelect.dataset['odkAttribute'] }`, "");
+								}
+							}
+						}
+
+						$(liOp_e.target).parent().parent().find('.ihub-custom-select').trigger('updatexml');
+					}
+					catch(err){
+						console.log('error on "CUSTOM <li></li> OPTION" click:', err.message);
+						console.groupEnd();
+					}
+					if(debug) console.groupEnd();
+					debug = false;
+				});
+
+				customOptionsContainer.appendChild(customOption);
+			}
+			if(debug) {
+				console.log('Click, Mouseover & Mouseleave EVENTS Added to every Custom Option');
+				console.log('Custom Options constructed and added into Custom Options Container');
+			}
+
+			originalSelect.childNodes.forEach((option)=>{
+				if(option.value === customSelect.innerText)
+					customSelect.innerText = option.innerText;
+			});
+		}
+		console.groupEnd();
+		debug = false;
+	});
+	$(document).on('change', '.ihub-cf-input-select', (e)=>{
+		e.stopPropagation();
+		if(debug) console.group(`CHANGE ${ e.target.id }`);
+		const elementSelected = document.querySelector('.ihub-custom-form_selected > .ihub-cf-element-data'),
+			select = { select_one: 'select-one', select_multiple: 'select-multiple', },
+			opposite = { select_one: 'select-multiple', select_multiple: 'select-one', },
+			currentSelect = e.target.parentNode.parentNode.parentNode.querySelector(`[data-odk-${ select[e.target.value] }]`),
+			oppositeSelect = e.target.parentNode.parentNode.parentNode.querySelector(`[data-odk-${ opposite[e.target.value] }]`);
+
+		let attribute = elementSelected.querySelector(`span[data-ihub-name="${ e.target.dataset['ihubName'] }"]`);
+
+		attribute.setAttribute(
+				`${ e.target.dataset['odkAttribute'] }-old`,
+				attribute.getAttribute(`${ e.target.dataset['odkAttribute'] }`));
+		attribute.setAttribute(`${ e.target.dataset['odkAttribute'] }`, e.target.value);
+
+		if(null !== currentSelect && null !== oppositeSelect) {
+			currentSelect.parentNode.parentNode['classList'].remove('ihub-hide');
+			oppositeSelect.parentNode.parentNode['classList'].add('ihub-hide');
+		}
+		//enable Save Draft btn
+		document.querySelector('.ihub-odk-save-draft').classList.remove('ihub-btn_disable');
+		document.querySelector('.ihub-odk-save-draft').classList.add('ihub-btn_neutral');
+
+		if(debug) console.groupEnd();
+
+	});
+	$(document).on('change', '.ihub-toggle-checkbox', (e)=>{
+		const elementSelected = document.querySelector('.ihub-custom-form_selected > .ihub-cf-element-data'),
+			hiddenElementAttributes = elementSelected.querySelector(`[data-odk-attribute="${ e.target.dataset['odkAttribute'] }`);
+
+		hiddenElementAttributes.setAttribute(`${ e.target.dataset['odkAttribute'] }`, `${ e.target.checked }`);
+	});
+	$(document).on('focusout', '.ihub-cf-input-text', (e)=>{
+		$(e.target).trigger('updatexml');
+		//enable Save Draft btn
+		document.querySelector('.ihub-odk-save-draft').classList.remove('ihub-btn_disable');
+		document.querySelector('.ihub-odk-save-draft').classList.add('ihub-btn_neutral');
+	});
+	//CALLS
+	odkHandlerSet(xmlParams);
+	xFormDocumentToHTML(odkXform.getXFormDom());
+
+	//FUNCTIONS
+	function appendDraggableElementOnclick(params){
+		const { containerClass, elementClass, templateId, dragover, rebuild, } = params,
+			levels = {% if odkCustomForm.levels is defined %}{{ odkCustomForm.levels }}{% else %}5{% endif %};
+		let container, selected, returnObject = {};
+
+		try{
+			allowSameElementAppending(elementClass);
+			selected = document.querySelector('.ihub-custom-form_selected');
+			container = document.querySelector(`.${ containerClass }.ihub-custom-form_selected`);
+
+			console.log({
+				containerClass: containerClass,
+				elementClass: elementClass,
+				templateId: templateId,
+				dragover: dragover,
+				rebuild: rebuild,
+				levels: levels,
+				container: container,
+				selected: selected,
+			});
+
+			let cloned_element = document.querySelector(`#${ templateId }`).content.cloneNode(true);
+
+			++counter;
+			cloned_element.querySelector('.ihub-cf-close-btn').setAttribute('id', `ihub_cf_close_btn_${ counter }`);
+			cloned_element.querySelector(`.${ elementClass }`).addEventListener('dragstart', (e)=>{
+				if(undefined !== e.target.classList)
+					e.target.classList.add('ihub-dragging');
+			});
+			cloned_element.querySelector(`.${ elementClass }`).addEventListener('dragend', (e)=>{
+				if(undefined !== e.target.classList) {
+					e.target.classList.remove('ihub-dragging');
+					odkXform.relocateNode();
+					document.querySelector('.ihub-odk-save-draft').classList.remove('ihub-btn_disable');
+					document.querySelector('.ihub-odk-save-draft').classList.add('ihub-btn_neutral');
+				}
+			});
+			cloned_element.querySelector(`.${ elementClass }`).addEventListener('click', (e)=>{
+				e.stopPropagation();
+				selectElementOnClick({
+					elementClass: e.target.classList.item(0),
+					currentElement: e.target,
+				});
+			});
+			cloned_element.querySelector(`#ihub_cf_close_btn_${ counter }`).addEventListener('click', (e)=>{
+				e.stopPropagation();
+				const element = e.target.parentNode,
+					elementToDelete = e.target.getAttribute('data-ihub-element');
+
+				let message = '<div style="margin-left: 3rem; margin-right: 3rem;">',
+				temp_message = getDraggableElementContent(element);
+
+			{% if null != odkCustomForm.level_two %}
+				if(elementToDelete === '{{ odkCustomForm.level_two }}') {
+					delete temp_message['{{ odkCustomForm.level_one }}'];
+					delete temp_message['{{ odkCustomForm.level_two }}'];
+				}
+			{% endif %}
+			{% if null != odkCustomForm.level_three %}
+				if(elementToDelete === '{{ odkCustomForm.level_three }}') {
+					delete temp_message['{{ odkCustomForm.level_one }}'];
+					delete temp_message['{{ odkCustomForm.level_two }}'];
+					delete temp_message['{{ odkCustomForm.level_three }}'];
+				}
+			{% endif %}
+				if(elementToDelete === '{{ odkCustomForm.indicator }}')
+					temp_message = {};
+
+				for(const key in temp_message)
+					message += `<div><b>${key}</b>: ${temp_message[key]}.</div>`;
+
+				message += '<div style="background-color: pink; text-align: center;">{{ languages.once_deleted_cannot_be_recovered }}</div></div>';
+				let params = {
+							url: e.target.getAttribute('javascript:void(0);'),
+							header_title: `{{ languages.delete }} ${ elementToDelete }`,
+							sub_header_title: '{{ languages.it_currently_contains }}',
+							delete_btn: true, delete_btn_text: '{{ languages.delete }}',
+							delete_classes: 'ihub-delete',
+							target_id: e.target.parentNode.id,
+							content: message,
+						};
+				if(elementToDelete === '{{ odkCustomForm.indicator }}') { delete params.sub_header_title; }
+
+				iHub_OpenModal(params);
+			});
+			if(dragover) {
+				//checkbox
+				cloned_element.querySelector('.ihub-cf-toggle').id = `ihub_cf_collapsible_${ counter }`;
+				cloned_element.querySelector('label').htmlFor = `ihub_cf_collapsible_${ counter }`;
+				cloned_element.querySelector(`#ihub_cf_collapsible_${ counter }`).addEventListener('change', (e)=>{
+					let parent = e.target.parentNode;
+					if(e.target.checked)
+						parent.attributes.getNamedItem('draggable').value = 'false';
+					else
+						parent.attributes.getNamedItem('draggable').value = 'true';
+				});
+				cloned_element.querySelector(`#ihub_cf_collapsible_${ counter }`).addEventListener('click', (e)=>{
+					e.stopPropagation();
+					e.target.parentElement.dispatchEvent(new Event('click'));
+				});
+				//container
+				cloned_element.querySelector('.ihub-cf-level_collapsible-content').addEventListener('click', (e)=>{
+					e.stopPropagation();
+					if(e.target.classList.contains('ihub-cf-level_collapsible-content')){
+						e.target.parentNode.dispatchEvent(new Event('click'));
+					}
+				});
+				//question container on LEVELS === 1 or 2
+				if(levels === 1 || levels === 2){
+					const classToRemove = cloned_element.querySelector(`[class*='for_']`).classList[1];
+					cloned_element.querySelector(`[class*='for_']`).classList.add('for_ihub-cf-question');
+					cloned_element.querySelector(`[class*='for_']`).classList.remove(classToRemove);
+				}
+			}
+
+			if(containerClass !== 'ihub-custom-form-builder-main') {
+				container = container.querySelector('.ihub-cf-level_collapsible-content');
+			}
+			else if(levels === 0){
+				//question container on LEVELS === 0
+				container.classList.add('for_ihub-cf-question');
+				container.classList.remove('for_ihub-cf-level_one');
+			}
+
+			let newElement = cloned_element.querySelector(`.${ elementClass }`);
+
+			newElement.id = `${ elementClass }_${ counter }`.replace('ihub-cf-', '');
+			newElement.querySelector('.ihub-cf-level-code').innerHTML = `[ ${ counter } ]`;
+			if(undefined !== rebuild && null !== rebuild){
+				if(newElement.classList.contains('ihub-cf-level_one') ||
+					newElement.classList.contains('ihub-cf-level_two') ||
+					newElement.classList.contains('ihub-cf-level_three') ||
+					newElement.classList.contains('ihub-cf-level_four')
+				){
+					const elementData = newElement.querySelector('.ihub-cf-element-data'),
+						levelName = newElement.classList[0].substring(newElement.classList[0].
+							indexOf('_') + 1, newElement.classList[0].length),
+						levelId = rebuild.id/*.substring(2, rebuild.id.length)*/,
+						levelNumber = parseInt(
+							levelId.substring(levelId.indexOf(levelName) + levelName.length + 1, levelId.length)
+						);
+
+					newElement.id = levelId;
+					elementData.querySelector(`.ihub-cf-level-code`).innerHTML = rebuild.code;
+					elementData.querySelector(`.ihub-cf-level_${ levelName }_title`).innerHTML = rebuild.title;
+
+					if(counter < levelNumber) counter = levelNumber;
+				}
+				else if(newElement.classList.contains('ihub-cf-question')){
+					const elementData = newElement.querySelector('.ihub-cf-element-data'),
+						questionId = rebuild.id/*.substring(2, rebuild.id.length)*/,
+						questionNumber = parseInt( questionId.substring(9, questionId.length) );
+
+					newElement.id = questionId;
+					elementData.querySelector(`.ihub-cf-level-code`).innerHTML = rebuild.code;
+					elementData.querySelector(`.ihub-cf-level_question_title`).innerHTML = rebuild.title;
+					elementData.querySelector(`[data-odk-hint]`).innerHTML = rebuild.hint;
+					elementData.querySelector(`[data-odk-data-type]`).dataset['odkDataType'] = rebuild.dataType;
+					elementData.querySelector(`[data-odk-input-type]`).dataset['odkInputType'] = rebuild.inputType;
+					elementData.querySelector(`[data-odk-input-type]`).dataset['odkInputTypeOld'] = rebuild.inputType;
+					elementData.querySelector(`[data-odk-select-one]`).dataset['odkSelectOne'] = rebuild.selectOne;
+					elementData.querySelector(`[data-odk-select-one]`).dataset['odkSet'] =
+							(rebuild.selectOne.length > 0);
+					elementData.querySelector(`[data-odk-select-one]`).dataset['odkHidden'] =
+							(rebuild.selectOne.length === 0);
+					elementData.querySelector(`[data-odk-select-multiple]`).dataset['odkSelectMultiple'] = rebuild.selectMultiple;
+					elementData.querySelector(`[data-odk-select-multiple]`).dataset['odkSet'] =
+							(rebuild.selectMultiple.length > 0);
+					elementData.querySelector(`[data-odk-select-multiple]`).dataset['odkHidden'] =
+							(rebuild.selectMultiple.length === 0);
+					elementData.querySelector(`[data-odk-required]`).dataset['odkRequired'] = rebuild.required;
+					elementData.querySelector(`[data-odk-readonly]`).dataset['odkReadonly'] = rebuild.readonly;
+				}
+			}
+
+			container.appendChild(newElement);
+
+			newElement.dispatchEvent(new Event('click'));
+			returnObject = {
+				id: newElement.id,
+				label: newElement.innerText,
+				code: newElement.querySelector('.ihub-cf-level-code').innerText,
+				title: newElement.querySelector(`[class*="_title"]`).innerText,
+				parent_id: container.parentNode['id'],
+				dataType: newElement.querySelector('[data-odk-attribute="data-odk-data-type"]')?.dataset['odkDataType'],
+				inputType: newElement.querySelector('[data-odk-attribute="data-odk-input-type"]')?.dataset['odkInputType'],
+				hint: newElement.querySelector('[data-odk-attribute="data-odk-hint"]')?.dataset['odkHint'],
+				required: newElement.querySelector(`[data-odk-attribute="data-odk-required"]`)?.dataset['odkRequired'],
+				requiredMsg: newElement.querySelector(`[data-odk-attribute="data-odk-required"]`)?.dataset['odkRequiredMessage'],
+				//relevant: newElement.querySelector(`[data-odk-attribute="data-odk-relevant"]`)?.dataset['odkRelevant'],
+				readonly: newElement.querySelector(`[data-odk-attribute="data-odk-readonly"]`)?.dataset['odkReadOnly'],
+			};
+		}
+		catch(err){
+			console.warn('message:', err);
+
+			notiToast_conf.type = 'warning';
+			notiToast_conf.theme = 'solid';
+			notiToast_conf.autoClose = 3000;
+			notiToast_conf.canClose = true;
+			notiToast_conf.pauseOnHover = true;
+			notiToast_conf.showProgressBar = true;
+			notiToast_conf.animation = { "type": "slide", "duration_ms": "800" }
+			if(err.message === `can't access property "appendChild", container is null`){
+				let messageData = getWarningMessageData({
+						'elementClass': elementClass,
+						'containerClass': containerClass,
+						'selectedContainerClass': selected.classList.item(0),
+					}),
+					htmlMessage = `{{ languages.data_error_cannot_access_property | raw }}`;
+
+				htmlMessage = htmlMessage.replace('%ELEMENT%', messageData.element);
+				htmlMessage = htmlMessage.replace('%CONTAINER%', messageData.container);
+				htmlMessage = htmlMessage.replace('%NEW_CONTAINER%', messageData.newContainer);
+				htmlMessage = htmlMessage.replace('%ELEMENT%', messageData.element);
+
+				notiToast_conf.html = htmlMessage;
+			}
+			else if(err.message === `can't access property "querySelector", container is null`){
+				let messageData = getWarningMessageData({
+							'elementClass': elementClass,
+							'containerClass': containerClass,
+							'selectedContainerClass': selected.classList.item(0),
+						}),
+						htmlMessage = `{{ languages.data_error_cannot_access_property | raw }}`;
+
+				htmlMessage = htmlMessage.replace('%ELEMENT%', messageData.element);
+				htmlMessage = htmlMessage.replace('%CONTAINER%', messageData.container);
+				htmlMessage = htmlMessage.replace('%NEW_CONTAINER%', messageData.newContainer);
+				htmlMessage = htmlMessage.replace('%ELEMENT%', messageData.element);
+
+				notiToast_conf.html = htmlMessage;
+			}
+			else{
+
+				notiToast_conf.type = 'error';
+				notiToast_conf.theme = 'solid';
+				notiToast_conf.autoClose = 3000;
+				notiToast_conf.canClose = true;
+				notiToast_conf.pauseOnHover = true;
+				notiToast_conf.showProgressBar = true;
+				notiToast_conf.animation = {"type": "slide", "duration_ms": "800"}
+				notiToast_conf.html = err;
+			}
+			window.showNotiToast(notiToast_conf);
+			return false;
+		}{#  #}
+		return returnObject;
+	}
+	function getDraggableElementContent(elem){
+		let elemCount, message = {};
+	{% if null != odkCustomForm.level_two %}
+		message['{{ odkCustomForm.level_two }}'] = 0;
+	{% endif %}
+	{% if null != odkCustomForm.level_three %}
+		message['{{ odkCustomForm.level_three }}'] = 0;
+	{% endif %}
+	{% if null != odkCustomForm.level_four %}
+		message['{{ odkCustomForm.level_four }}'] = 0;
+	{% endif %}
+	{% if null != odkCustomForm.indicator %}
+		message['{{ odkCustomForm.indicator }}'] = 0;
+	{% endif %}
+		try{
+			if(null !== elem.querySelector('.ihub-cf-level_collapsible-content')) {
+				elemCount = elem.querySelector('.ihub-cf-level_collapsible-content').childElementCount;
+			}
+			else {
+				elemCount = 0;
+			}
+
+			for(let i = 0; i < elemCount; i++){
+				let container = elem.querySelector('.ihub-cf-level_collapsible-content');
+
+				switch(container.childNodes.item(i).classList.item(0)){
+				{% if null != odkCustomForm.level_two %}
+					case 'ihub-cf-level_two': {
+						message['{{ odkCustomForm.level_two }}'] += 1;
+						let newElem = container.childNodes.item(i),
+							tempMessage = getDraggableElementContent(newElem);
+
+						message['{{ odkCustomForm.level_two }}'] += tempMessage['{{ odkCustomForm.level_two }}'];
+						message['{{ odkCustomForm.level_three }}'] += tempMessage['{{ odkCustomForm.level_three }}'];
+						message['{{ odkCustomForm.level_four }}'] += tempMessage['{{ odkCustomForm.level_four }}'];
+						message['{{ odkCustomForm.indicator }}'] += tempMessage['{{ odkCustomForm.indicator }}'];
+						break;
+					}
+				{% endif %}
+				{% if null != odkCustomForm.level_three %}
+					case 'ihub-cf-level_three': {
+						message['{{ odkCustomForm.level_three }}'] += 1;
+						let newElem = container.childNodes.item(i),
+							tempMessage = getDraggableElementContent(newElem);
+
+						message['{{ odkCustomForm.level_two }}'] += tempMessage['{{ odkCustomForm.level_two }}'];
+						message['{{ odkCustomForm.level_three }}'] += tempMessage['{{ odkCustomForm.level_three }}'];
+						message['{{ odkCustomForm.level_four }}'] += tempMessage['{{ odkCustomForm.level_four }}'];
+						message['{{ odkCustomForm.indicator }}'] += tempMessage['{{ odkCustomForm.indicator }}'];
+						break;
+					}
+				{% endif %}
+				{% if null != odkCustomForm.level_four %}
+					case 'ihub-cf-level_four': {
+						message['{{ odkCustomForm.level_four }}'] += 1;
+						let newElem = container.childNodes.item(i),
+								tempMessage = getDraggableElementContent(newElem);
+
+						message['{{ odkCustomForm.level_two }}'] += tempMessage['{{ odkCustomForm.level_two }}'];
+						message['{{ odkCustomForm.level_three }}'] += tempMessage['{{ odkCustomForm.level_three }}'];
+						message['{{ odkCustomForm.level_four }}'] += tempMessage['{{ odkCustomForm.level_four }}'];
+						message['{{ odkCustomForm.indicator }}'] += tempMessage['{{ odkCustomForm.indicator }}'];
+
+						break;
+					}
+				{% endif %}
+					case 'ihub-cf-question': {
+						message['{{ odkCustomForm.indicator }}'] += 1;
+						let newElem = container.childNodes.item(i),
+							tempMessage = getDraggableElementContent(newElem);
+
+						message['{{ odkCustomForm.level_two }}'] += tempMessage['{{ odkCustomForm.level_two }}'];
+						message['{{ odkCustomForm.level_three }}'] += tempMessage['{{ odkCustomForm.level_three }}'];
+						message['{{ odkCustomForm.level_four }}'] += tempMessage['{{ odkCustomForm.level_four }}'];
+						message['{{ odkCustomForm.indicator }}'] += tempMessage['{{ odkCustomForm.indicator }}'];
+						break;
+					}
+				}{#  #}
+			}
+		}
+		catch(err){
+			console.warn(err.message);
+			console.warn(err);
+			return false;
+		}
+		return message;
+	}
+	function allowSameElementAppending(elementClass){
+		const elementSelected = document.querySelector('.ihub-custom-form_selected');
+
+		switch(elementClass){
+			case 'ihub-cf-level_one': {
+				if(elementSelected.classList.contains(elementClass))
+					document.querySelector('.ihub-custom-form-builder-main').dispatchEvent(new Event('click'));
+				break;
+			}
+			case 'ihub-cf-level_two': {
+				if(elementSelected.classList.contains(elementClass)){
+					elementSelected.parentNode.parentNode.dispatchEvent(new Event('click'));
+				}
+				break;
+			}
+			case 'ihub-cf-level_three': {
+				if(elementSelected.classList.contains(elementClass)){
+					elementSelected.parentNode.parentNode.dispatchEvent(new Event('click'));
+				}
+				break;
+			}
+			case 'ihub-cf-level_four': {
+				if(elementSelected.classList.contains(elementClass)){
+					elementSelected.parentNode.parentNode.dispatchEvent(new Event('click'));
+				}
+				break;
+			}
+			case 'ihub-cf-question': {
+				if(elementSelected.classList.contains(elementClass)){
+					elementSelected.parentNode.parentNode.dispatchEvent(new Event('click'));
+				}
+				break;
+			}
+		}
+	}
+	function selectElementOnClick(params){
+		const { currentElement, } = params;
+		const selectedElement = document.querySelector('.ihub-custom-form_selected');
+
+		if(null !== selectedElement && undefined !== selectedElement)
+			selectedElement.classList.remove('ihub-custom-form_selected');
+		currentElement.classList.add('ihub-custom-form_selected');
+		setElementFieldsOnClick(currentElement);
+	}
+	function setElementFieldsOnClick(element){
+		const sidePanel = document.querySelector('.ihub-custom-form-builder-panel'),
+			elementData = element.querySelector('.ihub-cf-element-data');
+
+		sidePanel.innerHTML = '';
+
+		if(!element.classList.contains('ihub-custom-form-builder-main'))
+			for(const key in elementData.children){
+				const data = elementData.children[key];
+
+				if(!isNaN(parseInt(key))){
+					if(data.dataset['odkDataType'] === 'undefined')
+						data.dataset['odkDataType'] = '{{ languages.please_select }}';
+					if(data.dataset['odkInputType'] === 'undefined')
+						data.dataset['odkInputType'] = '{{ languages.please_select }}';
+					if(data.dataset['odkSelectOne'] === 'undefined')
+						data.dataset['odkSelectOne'] = '{{ languages.please_select }}';
+					if(data.dataset['odkSelectMultiple'] === 'undefined')
+						data.dataset['odkSelectMultiple'] = '{{ languages.please_select }}';
+					let input_params = {
+						templateId: `input_${ data.dataset['ihubType'] }`,
+						label: data.dataset['ihubName'],
+						value: data.innerHTML,
+						attributes: {
+							'data-odk-set': data.dataset['odkSet'],
+							'data-odk-data-type': data.dataset['odkDataType'],
+							'data-odk-input-type': data.dataset['odkInputType'],
+							'data-odk-hidden': data.dataset['odkHidden'],
+							'data-odk-attribute': data.dataset['odkAttribute'],
+							'data-odk-select-one': data.dataset['odkSelectOne'],
+							'data-odk-select-multiple': data.dataset['odkSelectMultiple'],
+							'data-ihub-name': data.dataset['ihubName'],
+						},
+						type: data.dataset['ihubType'],
+						elemId: `input_${ data.dataset['ihubType'] }_${ counter++ }`,
+					};
+
+					sidePanel.appendChild(getInputFromTemplate(input_params));
+
+					if(data.dataset['ihubType'] === 'select' && data.dataset['odkHidden'] === 'false')
+						$(`#${input_params.elemId}.ihub-cf-input-select`).trigger('click'); //this has to be JQuery
+
+				}
+			}
+	}
+	function getWarningMessageData(data){
+		let messageData = { element: null, newContainer: null, container: null, };
+		switch(data.elementClass){
+			case 'ihub-cf-level_one': {
+				messageData.element = '{{ odkCustomForm.level_one }}'
+				messageData.newContainer = '{{ languages.in_the_color_gray_area }}';
+				break;
+			}
+			case 'ihub-cf-level_two': {
+				messageData.element = '{{ odkCustomForm.level_two }}';
+				messageData.newContainer = '{{ odkCustomForm.level_one }}';
+				break;
+			}
+			case 'ihub-cf-level_three': {
+				messageData.element = '{{ odkCustomForm.level_three }}';
+				messageData.newContainer = '{{ odkCustomForm.level_two }}';
+				break;
+			}
+			case 'ihub-cf-question': {
+				messageData.element = '{{ odkCustomForm.indicator }}';
+				messageData.newContainer = '{{ odkCustomForm.level_three }}';
+				break;
+			}
+		}
+		switch(data.selectedContainerClass){
+			case 'ihub-cf-level_one': {
+				messageData.container = '{{ odkCustomForm.level_one }}';
+				break;
+			}
+			case 'ihub-cf-level_two': {
+				messageData.container = '{{ odkCustomForm.level_two }}';
+				break;
+			}
+			case 'ihub-cf-level_three': {
+				messageData.container = '{{ odkCustomForm.level_three }}';
+				break;
+			}
+			case 'ihub-cf-question': {
+				messageData.container = '{{ odkCustomForm.indicator }}';
+				break;
+			}
+		}
+		return messageData;
+	}
+	function getInputFromTemplate(params){
+		const { templateId, elemId, label, value, attributes, type, } = params,
+			clonedElement = document.querySelector(`#${ templateId }`).content.cloneNode(true);
+		let labelClass = 'ihub-form-element_label',
+			inputClass = 'ihub-input';
+
+		if(templateId === 'input_toggle_switch'){
+			labelClass = 'ihub-toggle-label';
+			inputClass = 'ihub-toggle-checkbox';
+			clonedElement.querySelector('div.ihub-toggle-switch').dataset.ihubLabel = label;
+			let hiddenAttribute = document.querySelector(`[data-odk-attribute="${ attributes['data-odk-attribute'] }"]`);
+			if(hiddenAttribute.getAttribute('data-odk-required') === 'true')
+				clonedElement.querySelector(`.${ inputClass }`).checked = true;
+		}
+		else if(type === 'select') {
+			clonedElement.querySelector('.ihub-input').innerHTML =
+					`<option value="">{{ languages.please_select }}</option>`;
+
+			clonedElement.querySelector('.ihub-input').setAttribute(
+					'data-odk-value',
+					attributes[ attributes['data-odk-attribute'] ]
+			);
+			clonedElement.querySelector(`label.${ labelClass }`).innerText = label || '';
+		}
+		else{
+			clonedElement.querySelector(`label.${ labelClass }`).innerText = label || '';
+			clonedElement.querySelector(`.${ inputClass }`).value = value || '';
+		}
+		clonedElement.querySelector(`label.${ labelClass }`).htmlFor = elemId || '';
+		clonedElement.querySelector(`.${ inputClass }`).id = elemId || '';
+
+		if(null !== attributes && undefined !== attributes && typeof(attributes) === 'object'){
+			for(const attr in attributes){
+				if(null !== attributes[attr] && undefined !== attributes[attr])
+					clonedElement.querySelector(`.${ inputClass }`).setAttribute(attr, attributes[attr]);
+			}
+		}
+
+		if(clonedElement.querySelector(`.${ inputClass }`)?.dataset['odkHidden'] === 'true')
+			clonedElement.querySelector('.ihub-form-element').classList.add('ihub-hide');
+
+		return clonedElement;
+	}
+	function xFormDocumentToHTML(xFormDoc){
+		const allBody = xFormDoc.getElementsByTagName('h:body')[0],
+			arrayAllLevelOne = Array.from((allBody.querySelectorAll(`[id^="level_one"]`) ?? [])),
+			builder = document.querySelector('.ihub-custom-form-builder-main');
+
+		if(arrayAllLevelOne.length === 0) {
+			const arrayBodies = Array.from(xFormDoc.getElementsByTagName('h:body'));
+			xFormQuestionToHTML({
+				xFormDoc: xFormDoc,
+				arrayBodies: arrayBodies,
+				bodyIdx: 0,
+				containerClass: 'ihub-custom-form-builder-main',
+			});
+			return null;
+		}
+
+		for(let body1Idx = 0; body1Idx < arrayAllLevelOne.length; body1Idx++) {
+			builder.dispatchEvent(new Event('click'));
+			const levelOneParams = {
+				containerClass: 'ihub-custom-form-builder-main',
+				elementClass: 'ihub-cf-level_one',
+				templateId: 'lvl_one_temp',
+				dragover: true,
+				rebuild: {
+					id: arrayAllLevelOne[body1Idx].id,
+					code: arrayAllLevelOne[body1Idx].querySelector('label').getAttribute('data-odk-code'),
+					title: arrayAllLevelOne[body1Idx].querySelector('label').getAttribute('data-odk-title'),
+				}
+			}
+			try {
+				let closestParent = $('.ihub-custom-form_selected');
+				appendDraggableElementOnclick(levelOneParams);
+				document.querySelector('#level_two').classList.remove('ihub-btn_disable');
+			}
+			catch (err) {
+				console.warn(err.message);
+
+				document.querySelector('#question').classList.remove('ihub-btn_disable');
+
+				xFormQuestionToHTML({
+					xFormDoc: xFormDoc,
+					arrayBodies: arrayAllLevelOne,
+					bodyIdx: body1Idx,
+					containerClass: 'ihub-cf-level_one',
+				});
+			}
+
+			const arrayAllLevelTwo =
+					Array.from((arrayAllLevelOne[body1Idx].querySelectorAll(`[id^="level_two"]`) ?? []));
+
+			for(let body2Idx = 0; body2Idx < arrayAllLevelTwo.length; body2Idx++){
+				const levelTwoParams = {
+					containerClass: 'ihub-cf-level_one',
+					elementClass: 'ihub-cf-level_two',
+					templateId: 'lvl_two_temp',
+					dragover: true,
+					rebuild: {
+						id: arrayAllLevelTwo[body2Idx].id,
+						code: arrayAllLevelTwo[body2Idx].querySelector('label').getAttribute('data-odk-code'),
+						title: arrayAllLevelTwo[body2Idx].querySelector('label').getAttribute('data-odk-title'),
+					}
+				}
+				try {
+					let selected = document.querySelector('.ihub-custom-form_selected');
+					if(!selected.classList.contains('ihub-cf-level_one')){
+						$(selected).closest('.ihub-cf-level_one').trigger('click');
+					}
+					appendDraggableElementOnclick(levelTwoParams);
+					document.querySelector('#level_three').classList.remove('ihub-btn_disable');
+				}
+				catch (err) {
+					console.warn(err.message);
+
+					document.querySelector('#question').classList.remove('ihub-btn_disable');
+
+					xFormQuestionToHTML({
+						xFormDoc: xFormDoc,
+						arrayBodies: arrayAllLevelTwo,
+						bodyIdx: body2Idx,
+						containerClass: 'ihub-cf-level_two',
+					});
+				}
+
+				const arrayAllLevelThree =
+						Array.from((arrayAllLevelTwo[body2Idx].querySelectorAll(`[id^="level_three"]`) ?? []));
+
+				for(let body3Idx = 0; body3Idx < arrayAllLevelThree.length; body3Idx++){
+					const levelThreeParams = {
+						containerClass: 'ihub-cf-level_two',
+						elementClass: 'ihub-cf-level_three',
+						templateId: 'lvl_three_temp',
+						dragover: true,
+						rebuild: {
+							id: arrayAllLevelThree[body3Idx].id,
+							code: arrayAllLevelThree[body3Idx].querySelector('label').getAttribute('data-odk-code'),
+							title: arrayAllLevelThree[body3Idx].querySelector('label').getAttribute('data-odk-title'),
+						}
+					}
+					try {
+						let selected = document.querySelector('.ihub-custom-form_selected');
+						if(!selected.classList.contains('ihub-cf-level_two')){
+							$(selected).closest('.ihub-cf-level_two').trigger('click');
+						}
+						appendDraggableElementOnclick(levelThreeParams);
+						document.querySelector('#level_four').classList.remove('ihub-btn_disable');
+					}
+					catch (err) {
+						console.warn(err.message);
+
+						document.querySelector('#question').classList.remove('ihub-btn_disable');
+
+						xFormQuestionToHTML({
+							xFormDoc: xFormDoc,
+							arrayBodies: arrayAllLevelThree,
+							bodyIdx: body3Idx,
+							containerClass: 'ihub-cf-level_three',
+						});
+					}
+
+					const arrayAllLevelFour =
+							Array.from((arrayAllLevelThree[body3Idx].querySelectorAll(`[id^="level_four"]`) ?? []));
+
+					for(let body4Idx = 0; body4Idx < arrayAllLevelFour.length; body4Idx++){
+						const levelFourParams = {
+							containerClass: 'ihub-cf-level_three',
+							elementClass: 'ihub-cf-level_four',
+							templateId: 'lvl_four_temp',
+							dragover: true,
+							rebuild: {
+								id: arrayAllLevelFour[body4Idx].id,
+								code: arrayAllLevelFour[body4Idx].querySelector('label').getAttribute('data-odk-code'),
+								title: arrayAllLevelFour[body4Idx].querySelector('label').getAttribute('data-odk-title'),
+							}
+						}
+						try {
+							let selected = document.querySelector('.ihub-custom-form_selected');
+							if(!selected.classList.contains('ihub-cf-level_three')){
+								$(selected).closest('.ihub-cf-level_three').trigger('click');
+							}
+							appendDraggableElementOnclick(levelFourParams);
+							document.querySelector('#question').classList.remove('ihub-btn_disable');
+						}
+						catch (err) {
+							console.warn(err.message);
+						}
+
+						xFormQuestionToHTML({
+							xFormDoc: xFormDoc,
+							arrayBodies: arrayAllLevelFour,
+							bodyIdx: body4Idx,
+							containerClass: 'ihub-cf-level_four',
+						});
+					}
+				}
+			}
+		}
+	}
+	function xFormQuestionToHTML(params){
+		const { xFormDoc, arrayBodies, bodyIdx, containerClass, } = params,
+			allBodyQuestion = arrayBodies[bodyIdx].querySelectorAll(`[id^="question_"]`),
+			arrayQuestions = Array.from(allBodyQuestion),
+			allHeadModel = xFormDoc.getElementsByTagName('h:head')[0].getElementsByTagName('model')[0],
+			inputTypes = {
+				input: 'type_in',
+				select1: 'select_one',
+				select: 'select_multiple',
+			};
+
+		for(let qIdx = 0; qIdx < arrayQuestions.length; qIdx++){
+			const bind = allHeadModel.querySelector(`[id="b_${ arrayQuestions[qIdx].id }"]`),
+				required = bind.getAttribute('required')?.substring(0, bind.getAttribute('required').length -2),
+				readonly = bind.getAttribute('readonly')?.substring(0, bind.getAttribute('readonly').length -2);
+
+			if(containerClass === 'ihub-custom-form-builder-main')
+				document.querySelector('.ihub-custom-form-builder-main').dispatchEvent(new Event('click'));
+			else{
+
+			}
+
+			const questionParams = {
+				containerClass: containerClass,
+				elementClass: 'ihub-cf-question',
+				templateId: 'question_temp',
+				dragover: false,
+				rebuild: {
+					id: arrayQuestions[qIdx].id,
+					code: arrayQuestions[qIdx].querySelector('label').getAttribute('data-odk-code'),
+					title: arrayQuestions[qIdx].querySelector('label').getAttribute('data-odk-title'),
+					hint: arrayQuestions[qIdx].querySelector('hint').innerHTML,
+					inputType: inputTypes[arrayQuestions[qIdx].tagName],
+					dataType: bind.getAttribute('type'),
+					required: required || false,
+					readonly: readonly || false,
+					selectOne: (arrayQuestions[qIdx].tagName === 'select1')? bind.getAttribute('option'): '',
+					selectMultiple: (arrayQuestions[qIdx].tagName === 'select')? bind.getAttribute('option'): '',
+				}
+			}
+
+			appendDraggableElementOnclick(questionParams);
+		}
+	}
+	function enableSaveBtn(){
+		document.querySelector('.ihub-odk-save-draft').classList.remove('ihub-btn_disable');
+		document.querySelector('.ihub-odk-save-draft').classList.add('ihub-btn_neutral');
+	}
+});
+</script>
+{% endblock %}

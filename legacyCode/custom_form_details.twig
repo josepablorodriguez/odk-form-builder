@@ -1,0 +1,265 @@
+{% set active_page = 'framework' %}
+{% set guide_page = 'schemes' %}
+{% extends 'app.twig' %}
+{% block content %}
+<link rel="stylesheet" type="text/css" href="/assets/styles/validate.css"/>
+<link rel="stylesheet" type="text/css" href="/assets/styles/autocomplete.css"> {# autocomplete #}
+<form id="odkCustomForm" name="odkCustomForm" action="{{ path_for('odk.custom.form.save') }}" method="post">
+    <div class="ihub-grid ihub-grid_2-col-fr ihub-grid_gap1rem ihub-m-around_normal">
+        <div class="ihub-form-element">
+            <label class="ihub-form-element_label ihub-required" for="name">{{ languages.name }}</label>
+            <div class="ihub-inline-input ihub-grid">
+                <span class="ihub-inline-input_content ihub-inline-showed-value" data-ihub-id="name" type="input_text">{% if odkCustomForm.name %}{{ odkCustomForm.name }}{% endif %}</span>
+                <button class="ihub-btn ihub-inline-input_btn ihub-inline_edit-button ihub-align-bottom" type="button" title="{{ languages.edit }}">
+                    <span><svg class="ihub-btn_icon ihub-center"><use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"/></svg></span>
+                </button>
+                <input type="hidden" name="odkCustomForm[name]" id="name" value="{% if odkCustomForm.name %}{{ odkCustomForm.name }}{% endif %}" data-validation-error-msg=" " data-validation="required">
+            </div>
+        </div> {# name #}
+        <div class="ihub-form-element level_one">
+            <label class="ihub-form-element_label" for="level_one">{{ languages.level_one }}</label>
+            <div class="ihub-inline-input ihub-grid">
+                <span class="ihub-inline-input_content ihub-inline-showed-value" data-ihub-id="level_one" type="input_text">{% if odkCustomForm.level_one %}{{ odkCustomForm.level_one }}{% endif %}</span>
+                <button class="ihub-btn ihub-inline-input_btn ihub-inline_edit-button ihub-align-bottom ihub-no-click" type="button" title="{{ languages.edit }}">
+                    <span><svg class="slds-button__icon ihub-icon_color-neutral"><use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"/></svg></span>
+                </button>
+                <input type="hidden" name="odkCustomForm[level_one]" id="level_one" value="{% if odkCustomForm.level_one %}{{ odkCustomForm.level_one }}{% else %}-{% endif %}" data-validation-error-msg=" ">
+            </div>
+        </div> {# level_one #}
+        <div class="ihub-form-element">
+            <label class="ihub-form-element_label ihub-required" for="levels">{{ languages.number_of_levels }}</label>
+            <div class="ihub-inline-input ihub-grid">
+                <span class="ihub-inline-input_content ihub-inline-showed-value" data-ihub-id="levels" data-ihub-selected="{{ odkCustomForm.levels }}" type="input_select">{% if odkCustomForm.levels_text %}{{ odkCustomForm.levels_text }}{% endif %}</span>
+                <button class="ihub-btn ihub-inline-input_btn ihub-inline_edit-button ihub-align-bottom" type="button" title="{{ languages.edit }}">
+                    <svg class="ihub-btn_icon ihub-center"><use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"/></svg>
+                </button>
+                <input type="hidden" name="odkCustomForm[levels]" id="levels" value="{% if odkCustomForm.levels %}{{ odkCustomForm.levels }}{% endif %}" data-validation-error-msg=" " data-validation="required"/>
+            </div>
+        </div> {# levels #}
+        <div class="ihub-form-element level_two">
+            <label class="ihub-form-element_label" for="level_two">{{ languages.level_two }}</label>
+            <div class="ihub-inline-input ihub-grid">
+                <span class="ihub-inline-input_content ihub-inline-showed-value" data-ihub-id="level_two" type="input_text">{% if odkCustomForm.level_two %}{{ odkCustomForm.level_two }}{% endif %}</span>
+                <button class="ihub-btn ihub-inline-input_btn ihub-inline_edit-button ihub-align-bottom ihub-no-click" type="button" title="{{ languages.edit }}">
+                    <span><svg class="slds-button__icon ihub-icon_color-neutral"><use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"/></svg></span>
+                </button>
+                <input type="hidden" name="odkCustomForm[level_two]" id="level_two" value="{% if odkCustomForm.level_two %}{{ odkCustomForm.level_two }}{% else %}-{% endif %}" data-validation-error-msg=" ">
+            </div>
+        </div> {# level_two #}
+        <div class="ihub-form-element">
+            <label class="ihub-form-element_label ihub-required" for="indicator">{{ languages.indicator }}</label>
+            <div class="ihub-inline-input ihub-grid">
+                <span class="ihub-inline-input_content ihub-inline-showed-value" data-ihub-id="indicator" type="input_text">{% if odkCustomForm.indicator %}{{ odkCustomForm.indicator }}{% endif %}</span>
+                <button class="ihub-btn ihub-inline-input_btn ihub-inline_edit-button ihub-align-bottom" type="button" title="{{ languages.edit }}">
+                    <span><svg class="ihub-btn_icon ihub-center"><use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"/></svg></span>
+                </button>
+                <input type="hidden" name="odkCustomForm[indicator]" id="indicator" value="{% if odkCustomForm.indicator %}{{ odkCustomForm.indicator }}{% endif %}" data-validation-error-msg=" " data-validation="required">
+            </div>
+        </div> {# indicator #}
+        <div class="ihub-form-element level_three">
+            <label class="ihub-form-element_label" for="level_three">{{ languages.level_three }}</label>
+            <div class="ihub-inline-input ihub-grid">
+                <span class="ihub-inline-input_content ihub-inline-showed-value" data-ihub-id="level_three" type="input_text">{% if odkCustomForm.level_three %}{{ odkCustomForm.level_three }}{% endif %}</span>
+                <button class="ihub-btn ihub-inline-input_btn ihub-inline_edit-button ihub-align-bottom ihub-no-click" type="button" title="{{ languages.edit }}">
+                    <span><svg class="slds-button__icon ihub-icon_color-neutral"><use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"/></svg></span>
+                </button>
+                <input type="hidden" name="odkCustomForm[level_three]" id="level_three" value="{% if odkCustomForm.level_three %}{{ odkCustomForm.level_three }}{% else %}-{% endif %}" data-validation-error-msg=" ">
+            </div>
+        </div> {# level_three #}
+        <div class="ihub-form-element">
+            <label class="ihub-form-element_label" for="acronym">{{ languages.acronym }}</label>
+            <div class="ihub-inline-input ihub-grid">
+                <span class="ihub-inline-input_content ihub-inline-showed-value" data-ihub-id="acronym" type="input_text">{% if odkCustomForm.acronym is defined %}{{ odkCustomForm.acronym }}{% endif %}</span>
+                <button class="ihub-btn ihub-inline-input_btn ihub-inline_edit-button ihub-align-bottom" type="button" title="{{ languages.edit }}">
+                    <span><svg class="ihub-btn_icon ihub-center"><use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"/></svg></span>
+                </button>
+                <input type="hidden" name="odkCustomForm[acronym]" id="acronym" value="{% if odkCustomForm.acronym is defined %}{{ odkCustomForm.acronym }}{% endif %}">
+            </div>
+        </div> {# acronym #}
+        <div class="ihub-grid ihub-grid_2-col-fr" style="margin-right: 1rem;">
+        {% if(odkCustomForm.rid | length == 26) %}
+            <div class="ihub-form-element">
+                <div class="ihub-toggle-switch" data-ihub-label="{{ languages.active }}" style="padding-top: 1rem;">
+                    <label for="active" class="ihub-toggle-label ihub-toggle-label_30pr">
+                        <input type="checkbox" class="ihub-toggle-checkbox"
+                               id="active" name="odkCustomForm[active]" {% if odkCustomForm.active == 1 %}checked{% endif %}
+                                data-validation="required" data-validation-error-msg=" ">
+                        <div class="ihub-toggle-body-pill" data-ihub-checked="&#10003;" data-ihub-unchecked=""></div>
+                    </label>
+                </div>
+            </div> {# active #}
+            <div class="ihub-form-element">
+                <label class="ihub-form-element_label" for="">{{ languages.version }}</label>
+                <div class="ihub-inline-input ihub-grid">
+                    <span class="ihub-inline-input_content ihub-inline-showed-value" data-ihub-id="version" type="input_number_int">{% if odkCustomForm.version is defined %}{{ odkCustomForm.version }}{% endif %}</span>
+                    <button class="ihub-btn ihub-inline-input_btn ihub-inline_edit-button ihub-align-bottom" type="button" title="{{ languages.edit }}">
+                        <span><svg class="ihub-btn_icon ihub-center"><use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"/></svg></span>
+                    </button>
+                    <input type="hidden" name="odkCustomForm[version]" id="version" value="{% if odkCustomForm.version is defined %}{{ odkCustomForm.version }}{% endif %}">
+                </div>
+            </div> {# version #}
+        {% endif %}
+        </div> {# active_&_version #}
+        <div class="ihub-form-element">
+            <label class="ihub-form-element_label" for="save"></label>
+            <input type="hidden" name="odkCustomForm[rid]" value="{% if odkCustomForm.rid %}{{ odkCustomForm.rid }}{% endif %}">
+            <input type="hidden" name="odkCustomForm[client]" value="{% if odkCustomForm.client %}{{ odkCustomForm.client }}{% endif %}">
+            <input type="hidden" name="odkCustomForm[type]" value="18"> {# 18 = custom #}
+            <input type="hidden" name="odkCustomForm[odk]" value="1">
+            <input type="hidden" name="{{ csrf.getTokenNameKey }}" value="{{ csrf.getTokenName }}">
+            <input type="hidden" name="{{ csrf.getTokenValueKey }}" value="{{ csrf.getTokenValue }}">
+        </div> {# hidden #}
+    </div>
+    <div class="ihub-grid ihub-grid_1-col-fr ihub-grid_row-gap1rem ihub-m-horizontal_normal">
+        <div class="ihub-toggle-switch" data-ihub-label="{{ languages.benchmark }}">
+            <label for="benchmark" class="ihub-toggle-label ihub-toggle-label_30pr">
+                <input type="checkbox" class="ihub-toggle-checkbox"
+                       id="benchmark" name="odkCustomForm[benchmark]" {% if odkCustomForm.benchmark == '1' %}checked{% endif %}>
+                <div class="ihub-toggle-body-pill" data-ihub-checked="&#10003;" data-ihub-unchecked=""></div>
+            </label>
+        </div> {# benchmark #}
+        <div class="ihub-search-multi-select ihub-hide">
+            <div class="ihub-grid ihub-s_m_s-control-inputs">
+                <div class="ihub-s_m_s-search">
+                    <label class="ihub-form-element_label" for="standard_search">{{ languages.standards }}</label>
+                    <div class="ihub-inline-input ihub-grid">
+                        <span class="ihub-inline-input_content" data-ihub-id="standard_search" type="input_search_multiple_selector"></span>
+                        <button class="ihub-btn ihub-inline-input_btn ihub-inline_edit-button" type="button" title="{{ languages.search }}">
+                            <svg class="ihub-btn_icon ihub-center"><use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"/></svg>
+                        </button>
+                        <input type="hidden" name="standard_search" id="standard_search" value="{% if odkCustomForm.standards is defined %}{{ odkCustomForm.standards }}{% endif %}">
+                    </div>
+                </div> {# search_input #}
+                <div class="ihub-s_m_s-button">
+                    <a class="ihub-btn ihub-btn_neutral ihub-add-to-list-btn">
+                    <span title="add">
+                        <svg class="ihub-btn_icon" aria-hidden="true">
+                            <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#add"></use>
+                        </svg>
+                    </span>
+                    </a>
+                </div> {# add_button #}
+                <div class="ihub-s_m_s-button">
+                    <a class="ihub-btn ihub-btn_neutral ihub-remove-from-list-btn">
+                    <span title="remove">
+                        <svg class="ihub-btn_icon" aria-hidden="true">
+                            <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#dash"></use>
+                        </svg>
+                    </span>
+                    </a>
+                </div> {# remove_button #}
+            </div>
+            <div class="ihub-box ihub-scroll-y ihub-name-list" style="height: 15vh;">
+                <fieldset class="slds-form-element">
+                    <legend class="slds-form-element__legend slds-form-element__label">{{ languages.selected_standards }}</legend>
+                </fieldset>
+            </div> {# name_checkbox_list #}
+            <input type="hidden" name="odkCustomForm[standards]" id="standards" class="ihub-rid-list" value="" required> {# rid_list #}
+        </div> {# standards #}
+    </div>
+</form>
+<template id="input_checkbox">
+    <div class="ihub-form-element">
+        <div class="ihub-checkbox">
+            <input type="checkbox" name="object_list" id="" value=""/>
+            <label class="ihub-checkbox_label" for=""></label>
+        </div>
+    </div>
+</template>
+<script src="/assets/scripts/jquery-ui.js"></script> {# autocomplete #}
+<script src="/assets/scripts/iHub.inLineInputs.js"></script> {# in_line_inputs #}
+<script>
+    var input_data_JSON = {% if select_json_utf8 %}{{ select_json_utf8 | raw }}{% else %} null {% endif %};
+	console.log(input_data_JSON);
+	$.validate({ form: '#odkCustomForm', validateHiddenInputs: true, validateOnBlur: true, scrollToTopOnError: true
+		,onElementValidate : function (valid, el, $form, errorMess){
+		    iHub_ValidateModalInLine({valid, el, $form, errorMess});
+		}
+	});{#  #}
+	GLOBAL_ihub_modal_form = $("#odkCustomForm");
+	$(function () {
+		//EVENTS
+		$(document).on('change', '#levels', (e)=>{
+			console.log(e.target.value);
+			switch(e.target.value){
+                case '3' : {
+					enableLevel('level_three');
+					enableLevel('level_two');
+					enableLevel('level_one');
+				} break;
+                case '2' : {
+					disableLevel('level_three');
+					enableLevel('level_two');
+					enableLevel('level_one');
+				} break;
+                case '1' : {
+					disableLevel('level_three');
+					disableLevel('level_two');
+					enableLevel('level_one');
+				} break;
+                default : {
+					disableLevel('level_three');
+					disableLevel('level_two');
+					disableLevel('level_one');
+                }
+            }
+        });
+		$(document).on('change', '#benchmark', (e)=>{
+			let search_multi_select = document.querySelector('#standards').parentNode;
+			console.log("value:", e.target.checked)
+			if(e.target.checked)
+				search_multi_select.classList.remove('ihub-hide');
+            else {
+				document.querySelector('#standards').value = "";
+				search_multi_select.classList.add('ihub-hide');
+			}
+        });
+		$(document).on('change', 'input[type="hidden"]', (e)=>{
+			$(e.target).parent().find('.ihub-inline-showed-value').removeClass("ihub-has-error_inline");
+			$(e.target).parent().find('button').find('svg').removeClass("ihub-icon_color-error");
+        });
+		$(document).on('click', '.level_one, .level_two, .level_three', (e)=>{
+			e.stopPropagation();
+			if(!parseInt($('#levels').val()) >= 1 ){
+				notiToast_conf.text = '{{ languages.select_number_of_levels_first }}';
+				notiToast_conf.type = 'warning';
+				notiToast_conf.theme = 'solid';
+				window.showNotiToast(notiToast_conf);
+            }
+        });
+		//CALLS
+    {% if odkCustomForm.levels >= 3  %}
+		enableLevel('level_one');
+		enableLevel('level_two');
+		enableLevel('level_three');
+    {% elseif odkCustomForm.levels >= 2 %}
+		enableLevel('level_one');
+		enableLevel('level_two');
+    {% elseif odkCustomForm.levels >= 1 %}
+		enableLevel('level_one');
+    {% endif %}
+		//FUNCTIONS
+        function enableLevel(level_id){
+			let ele = document.getElementById(level_id);
+			ele.dataset.validation = "required";
+			ele.parentNode.querySelector('.ihub-inline_edit-button').classList.remove('ihub-no-click');
+			ele.parentNode.querySelector('.slds-button__icon').classList.remove('ihub-icon_color-neutral');
+        }
+		function disableLevel(level_id){
+			let hidden = document.getElementById(level_id),
+                parent = hidden.parentNode,
+                span = parent.querySelector('.ihub-inline-showed-value'),
+                button = parent.querySelector('.ihub-inline_edit-button');
+			hidden.value = "";
+			hidden.removeAttribute('data-validation');
+			span.classList.remove("ihub-has-error_inline");
+			span.classList.remove("ihub-has-success_inline");
+			span.innerText = "";
+			button.classList.add('ihub-no-click');
+			button.querySelector('.slds-button__icon').classList.add('ihub-icon_color-neutral');
+			button.querySelector('.slds-button__icon').classList.remove("ihub-icon_color-error");
+			button.querySelector('.slds-button__icon').classList.remove("ihub-icon_color-success");
+        }
+    });
+</script>
+{% endblock %}

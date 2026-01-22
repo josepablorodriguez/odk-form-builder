@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODK Form Builder - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+
+        .demo-header {
+            background: #1a1a2e;
+            color: white;
+            padding: 12px 40px;
+        }
+
+        .demo-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .demo-container {
+            display: flex;
+            height: calc(100vh - 48px);
+        }
+
+        .demo-sidebar {
+            width: 300px;
+            background: white;
+            border-right: 1px solid #dee2e6;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .demo-sidebar h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .demo-form-group {
+            margin-bottom: 20px;
+        }
+
+        .demo-form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 6px;
+        }
+
+        .demo-form-group input,
+        .demo-form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .demo-form-group input:focus,
+        .demo-form-group select:focus {
+            outline: none;
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+        }
+
+        .demo-main {
+            flex: 1;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        #builder-container {
+            height: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .demo-xml-output {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1a1a2e;
+            color: #a0ffa0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .demo-xml-output.open {
+            max-height: 300px;
+        }
+
+        .demo-xml-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: #16162a;
+            border-bottom: 1px solid #2a2a4a;
+        }
+
+        .demo-xml-header h4 {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .demo-xml-content {
+            padding: 16px 20px;
+            overflow: auto;
+            max-height: 250px;
+        }
+
+        .demo-xml-content pre {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .demo-close-btn {
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 4px 8px;
+        }
+
+        .demo-close-btn:hover {
+            color: white;
+        }
+
+        .demo-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 10001;
+        }
+
+        .demo-notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <header class="demo-header">
+        <h1>ODK Form Builder</h1>
+    </header>
+
+    <div class="demo-container">
+        <aside class="demo-sidebar">
+            <h3>Form Configuration</h3>
+
+            <div class="demo-form-group">
+                <label for="form-title">Form Title</label>
+                <input type="text" id="form-title" value="Survey Form" onchange="updateConfig()">
+            </div>
+
+            <div class="demo-form-group">
+                <label for="form-id">Form ID</label>
+                <input type="text" id="form-id" value="survey_001" onchange="updateConfig()">
+            </div>
+
+            <div class="demo-form-group">
+                <label for="form-version">Version</label>
+                <input type="text" id="form-version" value="1" onchange="updateConfig()">
+            </div>
+
+            <div class="demo-form-group">
+                <label for="form-levels">Number of Levels</label>
+                <select id="form-levels" onchange="initBuilder()">
+                    <option value="0">No levels (questions only)</option>
+                    <option value="1">1 Level</option>
+                    <option value="2" selected>2 Levels</option>
+                    <option value="3">3 Levels</option>
+                    <option value="4">4 Levels</option>
+                </select>
+            </div>
+
+            <div class="demo-form-group">
+                <label for="level-1-name">Level 1 Name</label>
+                <input type="text" id="level-1-name" value="Region" onchange="initBuilder()">
+            </div>
+
+            <div class="demo-form-group">
+                <label for="level-2-name">Level 2 Name</label>
+                <input type="text" id="level-2-name" value="District" onchange="initBuilder()">
+            </div>
+
+            <div class="demo-form-group">
+                <label for="level-3-name">Level 3 Name</label>
+                <input type="text" id="level-3-name" value="Facility" onchange="initBuilder()">
+            </div>
+
+            <div class="demo-form-group">
+                <label for="level-4-name">Level 4 Name</label>
+                <input type="text" id="level-4-name" value="Unit" onchange="initBuilder()">
+            </div>
+
+            <div class="demo-form-group">
+                <label for="question-name">Question Label</label>
+                <input type="text" id="question-name" value="Question" onchange="initBuilder()">
+            </div>
+        </aside>
+
+        <main class="demo-main">
+            <div id="builder-container"></div>
+        </main>
+    </div>
+
+    <div class="demo-xml-output" id="xml-output">
+        <div class="demo-xml-header">
+            <h4>Generated XForm XML</h4>
+            <button class="demo-close-btn" onclick="hideXml()">&times;</button>
+        </div>
+        <div class="demo-xml-content">
+            <pre id="xml-content"></pre>
+        </div>
+    </div>
+
+    <div class="demo-notification" id="notification">Saved successfully!</div>
+
+    <script type="module">
+        import OdkFormBuilder from './src/index.js';
+
+        let builder = null;
+
+        window.initBuilder = function() {
+            // Destroy existing builder
+            if (builder) {
+                builder.destroy();
+            }
+
+            // Get configuration from form
+            const levels = parseInt(document.getElementById('form-levels').value);
+
+            const config = {
+                container: '#builder-container',
+                id: document.getElementById('form-id').value,
+                version: document.getElementById('form-version').value,
+                title: document.getElementById('form-title').value,
+                levels: levels,
+                levelNames: {
+                    level_one: document.getElementById('level-1-name').value,
+                    level_two: document.getElementById('level-2-name').value,
+                    level_three: document.getElementById('level-3-name').value,
+                    level_four: document.getElementById('level-4-name').value
+                },
+                questionName: document.getElementById('question-name').value,
+                metadata: {
+                    'data-odk-data-type': [
+                        { value: 'string', label: 'Text', short: 'Text' },
+                        { value: 'integer', label: 'Integer Number', short: 'Integer' },
+                        { value: 'decimal', label: 'Decimal Number', short: 'Decimal' },
+                        { value: 'date', label: 'Date', short: 'Date' },
+                        { value: 'dateTime', label: 'Date and Time', short: 'DateTime' },
+                        { value: 'time', label: 'Time', short: 'Time' },
+                        { value: 'geopoint', label: 'GPS Location', short: 'GPS' },
+                        { value: 'barcode', label: 'Barcode', short: 'Barcode' },
+                        { value: 'binary', label: 'Image/File', short: 'File' }
+                    ],
+                    'data-odk-input-type': [
+                        { value: 'type_in', label: 'Text Input', short: 'Input' },
+                        { value: 'select_one', label: 'Single Choice (Radio/Dropdown)', short: 'Select One' },
+                        { value: 'select_multiple', label: 'Multiple Choice (Checkboxes)', short: 'Select Multi' }
+                    ],
+                    'data-odk-select-one': [
+                        { value: '0', label: 'Yes / No', short: 'Yes/No', items: 'yes,no' },
+                        { value: '1', label: 'Gender', short: 'Gender', items: 'male,female,other' },
+                        { value: '2', label: 'Agree / Disagree', short: 'Agree/Disagree', items: 'agree,disagree' }
+                    ],
+                    'data-odk-select-multiple': [
+                        { value: '0', label: 'Days of Week', short: 'Days', items: 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' },
+                        { value: '1', label: 'Colors', short: 'Colors', items: 'red,green,blue,yellow' }
+                    ]
+                },
+                labels: {
+                    save: 'Save Draft',
+                    pleaseSelect: 'Select an option...',
+                    yes: 'Yes',
+                    no: 'No',
+                    code: 'Code',
+                    title: 'Label',
+                    hint: 'Help Text',
+                    dataType: 'Data Type',
+                    inputType: 'Input Type',
+                    selectOne: 'Select Options',
+                    selectMultiple: 'Select Options',
+                    required: 'Required Field',
+                    readonly: 'Read Only'
+                },
+                onSave: (xml) => {
+                    console.log('Form saved!');
+                    console.log('XML:', xml);
+                    showNotification('Form saved successfully!');
+                },
+                onInit: (instance) => {
+                    console.log('Builder initialized!', instance);
+                    // Add custom buttons to the header
+                    const headerActions = document.querySelector('.odk-fb-header-actions');
+                    if (headerActions) {
+                        const viewXmlBtn = document.createElement('button');
+                        viewXmlBtn.type = 'button';
+                        viewXmlBtn.className = 'odk-fb-btn';
+                        viewXmlBtn.textContent = 'View XML';
+                        viewXmlBtn.onclick = showXml;
+
+                        const resetBtn = document.createElement('button');
+                        resetBtn.type = 'button';
+                        resetBtn.className = 'odk-fb-btn';
+                        resetBtn.textContent = 'Reset';
+                        resetBtn.onclick = initBuilder;
+
+                        headerActions.appendChild(viewXmlBtn);
+                        headerActions.appendChild(resetBtn);
+                    }
+                },
+                debug: true
+            };
+
+            // Create and initialize the builder
+            builder = new OdkFormBuilder(config);
+            builder.init();
+
+            // Expose for debugging
+            window.builder = builder;
+        };
+
+        window.updateConfig = function() {
+            if (builder) {
+                builder.setMetadata({
+                    id: document.getElementById('form-id').value,
+                    version: document.getElementById('form-version').value,
+                    title: document.getElementById('form-title').value
+                });
+            }
+        };
+
+        window.showXml = function() {
+            if (builder) {
+                const xml = builder.getXml();
+                // Format XML for display
+                const formatted = formatXml(xml);
+                document.getElementById('xml-content').textContent = formatted;
+                document.getElementById('xml-output').classList.add('open');
+            }
+        };
+
+        window.hideXml = function() {
+            document.getElementById('xml-output').classList.remove('open');
+        };
+
+        window.showNotification = function(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        };
+
+        function formatXml(xml) {
+            let formatted = '';
+            let indent = '';
+            const tab = '  ';
+
+            xml.split(/>\s*</).forEach(node => {
+                if (node.match(/^\/\w/)) {
+                    indent = indent.substring(tab.length);
+                }
+                formatted += indent + '<' + node + '>\n';
+                if (node.match(/^<?\w[^>]*[^\/]$/) && !node.startsWith('?')) {
+                    indent += tab;
+                }
+            });
+
+            return formatted.substring(1, formatted.length - 2);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initBuilder();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+{% set active_page = 'framework' %} {% set guide_page = 'schemes' %} {% extends 'app.twig' %}
+{% block content %}
+<link rel="stylesheet" type="text/css" href="/assets/styles/validate.css"/>
+<link rel="stylesheet" type="text/css" href="/assets/styles/data_tables/datatables.min.css"/> {# data_tables #}
+<link rel="stylesheet" type="text/css" href="/assets/styles/select2.min.css"/>
+<div class="ihub-header" id="page_header">
+	<div class="slds-grid">
+		<div class="slds-col slds-has-flexi-truncate">
+			<div class="slds-media slds-no-space slds-grow">
+				<div class="slds-media__figure">
+				<span class="slds-icon_container ihub-color-bck-primary" title="">
+					<svg class="slds-icon" aria-hidden="true">
+						<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/assets/icons/standard-sprite/svg/symbols.svg#lead_list" />
+					</svg>
+				</span>
+				</div> {# object_icon #}
+				<div class="slds-media__body">
+					{% include 'breadcrumbs.twig' %}
+					<h1 class="slds-page-header__title slds-m-right_small slds-align-middle slds-truncate">
+                        <span class="ihub-header_object-name">
+                            {% if account.name is defined and is_admin != 1 %}
+								{{ account.name }}
+							{% endif %}
+                        </span>
+						<span class="ihub-header_object-pill">{{ auth.user.customization.titles.custom_schemes }}</span>
+					</h1>
+				</div> {# object_breadcrumbs #}
+			</div>
+		</div>
+		<div class="ihub-grid_item_align-center">
+			<div class="ihub-btn_group">
+			{% if access.api.odk.post %}
+				<a class="ihub-guide_custom_form-add ihub-btn ihub-btn_neutral ihub-new" href="javascript:void(0);"
+				   title="{{ languages.add }} {{ auth.user.customization.titles.custom_scheme }}"
+				   data-ihub-object="scheme">
+					<svg class="ihub-btn_icon-normal" aria-hidden="true">
+						<use xmlns:xlink="http://www.w3.org/1999/xlink"
+							 xlink:href="/assets/icons/utility-sprite/symbols.svg#add"></use>
+					</svg>
+					<span data-ihub-text="{{ auth.user.customization.titles.custom_scheme }}"></span>
+				</a>
+			{% endif %}
+			</div>
+		</div>
+	</div>
+</div> {# header #}
+<article class="ihub-table-container">
+	<div class="slds-grid" id="go_back_button">
+		<div class="slds-size_1-of-3 slds-m-bottom--x-small slds-m-top--x-small slds-form_horizontal" style="height: 40px; !important;">
+			{#<div class="slds-form-element" style="width: 120px">
+			<label class="slds-form-element__label slds-p-right--small" for="year">{{ languages.year }}</label>
+			<div class="slds-form-element__control">
+				<div class="slds-select_container">
+					<select class="slds-select" name="year" id="year">
+						{% for year in years %}
+							<option value="{{year}}" {% if (loop.first) %} selected {% endif %}>{{ year }}</option>
+						{% endfor %}
+					</select>
+				</div>
+			</div>
+		</div>#} {# year #}
+		</div>
+		<div class="slds-size_1-of-3 slds-m-bottom--x-small slds-m-top--x-small" style="height: 40px; text-align: left !important;">
+			{#<a href="javascript:void(0);" class="slds-button slds-button_neutral go_back slds-hide" ihub-data-level="0" >{{ languages.go_back }}</a>#}
+		</div>
+		<div class="slds-size_1-of-3 slds-m-bottom--x-small slds-m-top--x-small" style="height: 40px; text-align: left !important;">
+			{#<a href="javascript:void(0);" class="slds-button slds-button_neutral go_back slds-hide" ihub-data-level="0" >{{ languages.go_back }}</a>#}
+		</div>
+	</div>
+	<table class="display" id="custom_forms_table" style="width:100%;">
+		<thead>
+		<tr class="slds-text-title_caps">
+			{% if is_admin %}
+				<th>
+					<div class="slds-truncate">{{ languages.client_name }}</div>
+				</th> {# client_name #}
+			{% endif %}
+			<th>
+				<div class="slds-truncate">{{ languages.name }}</div>
+			</th> {# name #}
+			{#<th>
+				<div class="slds-truncate">{{ languages.type }}</div>
+			</th>#} {# type #}
+			<th>
+				<div class="slds-truncate">{{ languages.levels }}</div>
+			</th> {# levels #}
+			<th>
+				<div class="slds-truncate">{{ languages.level }} 1</div>
+			</th> {# level 1 #}
+			<th>
+				<div class="slds-truncate">{{ languages.level }} 2</div>
+			</th> {# level 2 #}
+			<th>
+				<div class="slds-truncate">{{ languages.level }} 3</div>
+			</th> {# level 3 #}
+			<th>
+				<div class="slds-truncate">{{ languages.indicator }}</div>
+			</th> {# indicator #}
+			{#<th>
+				<div class="slds-truncate">{{ languages.performance }}</div>
+			</th>#} {# performance #}
+			<th>
+				<div class="slds-truncate"></div>
+			</th> {# menu #}
+		</tr>
+		</thead>
+	</table>
+</article>
+<script type="text/javascript" src="/assets/scripts/data_tables/datatables.min.js"></script> {# data_tables #}
+<script type="text/javascript" src="/assets/scripts/form-validator/jquery.form-validator.min.js"></script> {# validator #}
+<script type="text/javascript" src="/assets/scripts/select2.min.js"></script>
+<script>
+	var locale_params = {
+		locale:"{% if cookies.locale is defined and cookies.locale is not null %}{{ cookies.locale }}{% elseif auth.user.locale is defined and auth.user.locale is not null %}{{ auth.user.locale }}{% else %}en-US{% endif %}",
+		options:{ currency: null, unit: null, minDecDigits: 0, maxDecDigits: 2, }
+	};
+
+	const num_0 = iHub_GetNumberFormatter(locale_params);
+	$(function () {
+		const access = {{ access | json_encode(constant('JSON_HEX_TAG')) | raw }},
+			is_admin = Boolean('{{ is_admin }}'),
+			client_rid = '{{ client_rid }}',
+			language_file = '{{ language_file }}';
+
+		if(jQuery.fn.hasOwnProperty('dataTable'))
+			jQuery.fn.dataTable.Api.register( 'processing()', function ( show ) {
+				return this.iterator( 'table', function ( ctx ) {
+					ctx.oApi._fnProcessingDisplay( ctx, show );
+				});
+			});
+		let menu_container = null,
+			table_object = $('#custom_forms_table'),
+			url_template = '{{ path_for("ajax.schemes.table.body", { "client_rid" : client_rid }) }}' + '?is_admin={{ is_admin }}', //this way we are able to use the result from twig several times.
+			attributes = ["client_rid", "rid"],
+			current_url = '',
+			url_rids = { 'client_rid': '{{ client_rid }}', };
+
+		$(document).on('click', '.ihub-new', function() {
+			let params = {
+				object: 'custom_form',
+				url: '{{ path_for("odk.custom.form.new") }}',
+				header_title: '{{ languages.add }} {{ languages.custom_form }}',
+				save_btn: true, save_btn_text: '{{ languages.save }}',
+			};
+			iHub_OpenModal(params);
+		});
+		$(document).on('click', '.ihub-edit', function (e) {
+			let params = {
+				object: 'custom_form',
+				url: e.target.getAttribute('data-ihub-url'),
+				header_title: '{{ languages.edit }} {{ languages.custom_form }}',
+				save_btn: true, save_btn_text: '{{ languages.save }}',
+			};
+			iHub_OpenModal(params);
+		});
+		$(document).on('click', '.ihub-delete', function (){
+			let obj = $(this).attr('data-ihub-object'),
+				url = $(this).attr('data-ihub-url');
+			$('.ihub-footer-content').append('<a href="' + url + '" class="slds-button slds-button_destructive">{{ languages.yes_delete }}</a>');
+			$('.slds-modal').addClass('slds-fade-in-open');
+			$('.slds-backdrop').addClass('slds-backdrop_open');
+			if (obj === "scheme") {
+				$('.ihub-modal-content').text('{{ languages.are_you_sure_to_delete_this_record }}');
+				$('.ihub-header-content').text('{{ languages.delete_scheme }}');
+			}
+		});
+
+		//calls
+		table_object = LoadTable(table_object, url_template, attributes, url_rids);// DATATABLE
+
+		//functions
+		function BuildHtmlMenuButton(row){
+			let paths = {
+				build_form : '{{ path_for("odk.custom.form.builder", { "scheme_rid" : "rid" }) }}',
+				edit : '{{ path_for("odk.custom.form.edit", { "scheme_rid" : "rid" }) }}',
+				delete : '{{ path_for("framework.scheme.delete", { "scheme_rid" : "rid" }) }}',
+			};
+			for (let key in paths){
+				paths[key] = paths[key].replace("rid", row.menu.rid);
+			}
+			let html_menu = '';
+			html_menu += '<div class="slds-dropdown-trigger slds-dropdown-trigger_click ihub-dropdown-record-menu">';
+			html_menu += '<button class="ihub-guide_list-menu slds-button slds-button_icon slds-button--icon-x-small slds-button_icon-border-filled menu_button" aria-haspopup="true" title="{{ languages.options_menu }}">';
+			html_menu += '<svg class="slds-button__icon" aria-hidden="true">';
+			html_menu += '<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#down"/>';
+			html_menu += '</svg>';
+			html_menu += '</button>';
+			html_menu += '<div class="slds-dropdown slds-dropdown_right slds-dropdown_small ihub-dropdown-content"><ul class="slds-dropdown__list" role="menu">';
+			html_menu += `<a href="${paths.build_form}" class="slds-border_bottom">{{ languages.build_a_form }}</a></li>`;
+
+			if(row.menu.access.edit){
+				html_menu += '<li class="slds-dropdown__item" title="" role="presentation">';
+				html_menu += `<a href="javascript:void(0);" role="menuitem" class="ihub-edit" data-ihub-url="${paths.edit}" data-ihub-object="scheme">{{ languages.edit }}</a></li>`;
+			}
+			if(row.menu.access.delete){
+				html_menu += '<li class="slds-dropdown__item" title="" role="presentation">';
+				html_menu += `<a href="javascript:void(0);" role="menuitem" class="ihub-delete" data-ihub-url="${paths.delete}" data-ihub-object="scheme">{{ languages.delete }}</a></li>`;
+			}
+			html_menu += '</ul>';
+			html_menu += '</div>';
+			html_menu += '</div>';
+			return html_menu;
+		}                             // DATATABLE
+		function GetUrl(url_template, attributes, rids){
+			current_url = url_template.replace(attributes[0], rids.client_rid);
+		}               // DATATABLE
+		function LoadTable(table, url_template, attributes, rids){
+			GetUrl(url_template, attributes, rids);
+
+			return table.DataTable({
+				"order" : [[0, "desc"]],
+				"scrollY": $("article").height() - $('#page_header').outerHeight() - $('#go_back_button').outerHeight() - 10,
+				"scrollX": true,
+				"language": {
+					"url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/{{ language_file }}.json"
+				},
+				"processing": true,
+				"ajax": {
+					"url": current_url,
+				},
+				"columns": [
+					{% if is_admin %}
+					{
+						"data": "client_name",
+					},
+					{% endif %}
+					{
+						"data": "name",
+						"render": function(data, type, row, meta){
+							if (null !== row.version && row.version !== "1")
+								return data + ` [v${row.version}]`;
+							else
+								return data;
+						}
+					},
+					{# {
+						"data": "type",
+					}, #}
+					{
+						"data": "levels",
+					},
+					{
+						"data": "level_one",
+					},
+					{
+						"data": "level_two",
+					},
+					{
+						"data": "level_three",
+					},
+					{
+						"data": "indicator",
+					},
+					{# {
+						"data": "performance",
+					}, #}
+					{
+						"data": "menu",
+						"render": function(data, type, row, meta){ return BuildHtmlMenuButton(row) },
+						"sortable": false,
+					},
+				],
+				"initComplete": function(settings, json) { iHub_SetTableHeight(); },
+			});
+		}     // DATATABLE
+	});
+</script>
+{% endblock %}
