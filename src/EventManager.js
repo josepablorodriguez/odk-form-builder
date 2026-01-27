@@ -10,6 +10,7 @@ export default class EventManager {
     #config;
     #boundHandlers;
     #sourceContainer;
+    #currentSelectContext;
 
     constructor(builder, ui, xform, config) {
         this.#builder = builder;
@@ -18,6 +19,7 @@ export default class EventManager {
         this.#config = config;
         this.#boundHandlers = new Map();
         this.#sourceContainer = null;
+        this.#currentSelectContext = null; // For custom options dialog
     }
 
     /**
@@ -28,6 +30,7 @@ export default class EventManager {
         this.#bindCanvasEvents();
         this.#bindPanelEvents();
         this.#bindHeaderEvents();
+        this.#bindOptionsDialogEvents();
     }
 
     /**
@@ -298,9 +301,9 @@ export default class EventManager {
 
         this.#xform.addGroup({
             id: element.id,
-            label: element.querySelector('.odk-fb-level-title')?.textContent || '',
+            label: element.querySelector('.odk-fb-level-title')?.textContent.trim() || '',
             parent_id: parentId,
-            code: element.querySelector('.odk-fb-level-code')?.textContent || '',
+            code: element.querySelector('.odk-fb-level-code')?.textContent.trim() || '',
             title: '',
             classes: ''
         });
@@ -359,7 +362,7 @@ export default class EventManager {
             parent_id: parentId,
             label: '',
             hint: '',
-            code: element.querySelector('.odk-fb-question-code')?.textContent || '',
+            code: element.querySelector('.odk-fb-question-code')?.textContent.trim() || '',
             title: '',
             dataType: 'string',
             required: 'true',
@@ -572,6 +575,27 @@ export default class EventManager {
         const attribute = select.dataset.odkAttribute;
         const value = select.value;
 
+        // Check if "custom" option was selected for select options
+        if ((attribute === 'data-odk-select-one' || attribute === 'data-odk-select-multiple') && value === 'custom') {
+            // Store context and open dialog
+            this.#currentSelectContext = {
+                select,
+                attribute,
+                selected,
+                elementData,
+                previousValue: select.dataset.previousValue || ''
+            };
+
+            // Open dialog with empty form for creating new option set
+            this.#ui.showOptionsDialog([], '');
+            return;
+        }
+
+        // Store previous value for cancel handling
+        if (attribute === 'data-odk-select-one' || attribute === 'data-odk-select-multiple') {
+            select.dataset.previousValue = value;
+        }
+
         // Find and update the data field
         if (attribute) {
             const dataField = elementData.querySelector(`[data-odk-attribute="${attribute}"]`);
@@ -667,8 +691,8 @@ export default class EventManager {
             const params = {
                 questionId: selected.id,
                 groupId: groupId,
-                code: elementData.querySelector('.odk-fb-question-code')?.textContent || '',
-                title: elementData.querySelector('.odk-fb-question-title')?.textContent || '',
+                code: elementData.querySelector('.odk-fb-question-code')?.textContent.trim() || '',
+                title: elementData.querySelector('.odk-fb-question-title')?.textContent.trim() || '',
                 hint: elementData.querySelector('[data-odk-attribute="data-odk-hint"]')?.dataset.odkHint || '',
                 dataType: elementData.querySelector('[data-odk-attribute="data-odk-data-type"]')?.dataset.odkDataType || 'string',
                 inputType: elementData.querySelector('[data-odk-attribute="data-odk-input-type"]')?.dataset.odkInputType || 'type_in',
@@ -678,20 +702,24 @@ export default class EventManager {
             // Add options if select type
             const metadata = this.#config.metadata || {};
             if (params.inputType === 'select_one') {
-                const optionIndex = elementData.querySelector('[data-odk-attribute="data-odk-select-one"]')?.dataset.odkSelectOne;
-                if (optionIndex && metadata['data-odk-select-one']) {
-                    const optionSet = metadata['data-odk-select-one'][optionIndex];
-                    if (optionSet && optionSet.items) {
-                        params.options = this.#parseOptions(optionSet.items, metadata);
+                const selectField = elementData.querySelector('[data-odk-attribute="data-odk-select-one"]');
+                const optionIndex = selectField?.dataset.odkSelectOne;
+
+                if (optionIndex && optionIndex !== 'custom' && metadata['data-odk-select-one']) {
+                    const optionSet = metadata['data-odk-select-one'].find(o => o.value === optionIndex);
+                    if (optionSet) {
+                        params.options = this.#parseOptions(optionSet);
                         params.optionIndex = optionIndex;
                     }
                 }
             } else if (params.inputType === 'select_multiple') {
-                const optionIndex = elementData.querySelector('[data-odk-attribute="data-odk-select-multiple"]')?.dataset.odkSelectMultiple;
-                if (optionIndex && metadata['data-odk-select-multiple']) {
-                    const optionSet = metadata['data-odk-select-multiple'][optionIndex];
-                    if (optionSet && optionSet.items) {
-                        params.options = this.#parseOptions(optionSet.items, metadata);
+                const selectField = elementData.querySelector('[data-odk-attribute="data-odk-select-multiple"]');
+                const optionIndex = selectField?.dataset.odkSelectMultiple;
+
+                if (optionIndex && optionIndex !== 'custom' && metadata['data-odk-select-multiple']) {
+                    const optionSet = metadata['data-odk-select-multiple'].find(o => o.value === optionIndex);
+                    if (optionSet) {
+                        params.options = this.#parseOptions(optionSet);
                         params.optionIndex = optionIndex;
                     }
                 }
@@ -702,20 +730,24 @@ export default class EventManager {
             // Level/group
             const params = {
                 groupId: selected.id,
-                code: elementData.querySelector('.odk-fb-level-code')?.textContent || '',
-                title: elementData.querySelector('.odk-fb-level-title')?.textContent || ''
+                code: elementData.querySelector('.odk-fb-level-code')?.textContent.trim() || '',
+                title: elementData.querySelector('.odk-fb-level-title')?.textContent.trim() || ''
             };
 
             this.#xform.editGroup(params);
         }
     }
 
-    #parseOptions(itemsString, metadata) {
-        // Items can be a comma-separated list of values
-        // We need to look them up in metadata
-        if (!itemsString) return [];
+    #parseOptions(optionSet) {
+        // If the option set has customOptions (full label/value pairs), use those
+        if (optionSet.customOptions && Array.isArray(optionSet.customOptions)) {
+            return optionSet.customOptions;
+        }
 
-        const items = itemsString.split(',').map(s => s.trim());
+        // Otherwise, parse items string (comma-separated values where label = value)
+        if (!optionSet.items) return [];
+
+        const items = optionSet.items.split(',').map(s => s.trim());
         return items.map(item => ({
             label: item,
             value: item
@@ -797,5 +829,182 @@ export default class EventManager {
     #showWarning(message) {
         // Simple alert for now - could be replaced with toast notification
         alert(message);
+    }
+
+    // =========================================================================
+    // Options Dialog Events
+    // =========================================================================
+
+    #bindOptionsDialogEvents() {
+        // Create the dialog (lazy)
+        const dialog = this.#ui.createOptionsDialog();
+        if (!dialog) return;
+
+        // Close button
+        const closeBtn = dialog.querySelector('.odk-fb-dialog-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                this.#cancelOptionsDialog();
+            });
+        }
+
+        // Cancel button
+        const cancelBtn = dialog.querySelector('.odk-fb-btn-cancel');
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                this.#cancelOptionsDialog();
+            });
+        }
+
+        // Apply button
+        const applyBtn = dialog.querySelector('.odk-fb-btn-apply');
+        if (applyBtn) {
+            applyBtn.addEventListener('click', () => {
+                this.#applyCustomOptions();
+            });
+        }
+
+        // Add option button
+        const addBtn = dialog.querySelector('.odk-fb-btn-add-option');
+        if (addBtn) {
+            addBtn.addEventListener('click', () => {
+                this.#ui.addOptionRow();
+            });
+        }
+
+        // Event delegation for remove buttons
+        const optionsList = dialog.querySelector('.odk-fb-options-list');
+        if (optionsList) {
+            optionsList.addEventListener('click', (e) => {
+                const removeBtn = e.target.closest('.odk-fb-btn-remove-option');
+                if (removeBtn) {
+                    const row = removeBtn.closest('.odk-fb-option-row');
+                    if (row) {
+                        this.#ui.removeOptionRow(row);
+                    }
+                }
+            });
+        }
+
+        // Close on backdrop click
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) {
+                this.#cancelOptionsDialog();
+            }
+        });
+
+        // Close on Escape key
+        dialog.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                this.#cancelOptionsDialog();
+            }
+        });
+    }
+
+    #cancelOptionsDialog() {
+        this.#ui.hideOptionsDialog();
+
+        // Reset select to previous value
+        if (this.#currentSelectContext) {
+            const { select, previousValue } = this.#currentSelectContext;
+
+            if (previousValue) {
+                select.value = previousValue;
+            } else {
+                // Reset to placeholder (empty value)
+                select.value = '';
+            }
+        }
+
+        this.#currentSelectContext = null;
+    }
+
+    #applyCustomOptions() {
+        const options = this.#ui.getDialogOptions();
+        const title = this.#ui.getDialogTitle();
+
+        if (options.length === 0) {
+            this.#showWarning('Please add at least one option.');
+            return;
+        }
+
+        if (!title) {
+            this.#showWarning('Please enter a name for this option set.');
+            return;
+        }
+
+        if (this.#currentSelectContext) {
+            const { select, attribute, elementData, selected } = this.#currentSelectContext;
+            const dataField = elementData.querySelector(`[data-odk-attribute="${attribute}"]`);
+
+            // Determine if this is select_one or select_multiple
+            const selectType = attribute === 'data-odk-select-one' ? 'select_one' : 'select_multiple';
+
+            // Add the custom option set to global metadata
+            const newValue = this.#builder.addCustomOptionSet(selectType, {
+                title: title,
+                options: options
+            });
+
+            if (dataField && newValue) {
+                const camelCase = attribute.replace('data-', '').replace(/-([a-z])/g, g => g[1].toUpperCase());
+
+                // Clear any previous custom options stored on the element
+                delete dataField.dataset.odkCustomOptions;
+                delete dataField.dataset.odkCustomOptionsTitle;
+
+                // Set the value to the new option set
+                dataField.dataset[camelCase] = newValue;
+
+                // Add the new option to the select dropdown (before the separator)
+                const customOption = select.querySelector('option[value="custom"]');
+                const separatorOption = customOption?.previousElementSibling;
+
+                const newOption = document.createElement('option');
+                newOption.value = newValue;
+                newOption.textContent = title;
+                newOption.selected = true;
+
+                if (separatorOption && separatorOption.disabled) {
+                    // Insert before the separator
+                    select.insertBefore(newOption, separatorOption);
+                } else if (customOption) {
+                    // Insert before custom option
+                    select.insertBefore(newOption, customOption);
+                } else {
+                    select.appendChild(newOption);
+                }
+
+                // Select the new option
+                select.value = newValue;
+            }
+
+            // Update XForm with the options
+            this.#updateXFormWithCustomOptions(selected, elementData, options, attribute);
+        }
+
+        this.#ui.hideOptionsDialog();
+        this.#ui.enableSaveButton();
+        this.#currentSelectContext = null;
+    }
+
+    #updateXFormWithCustomOptions(selected, elementData, options, attribute) {
+        const parentLevel = selected.closest('.odk-fb-level');
+        const groupId = parentLevel ? parentLevel.id : null;
+
+        const params = {
+            questionId: selected.id,
+            groupId: groupId,
+            code: elementData.querySelector('.odk-fb-question-code')?.textContent.trim() || '',
+            title: elementData.querySelector('.odk-fb-question-title')?.textContent.trim() || '',
+            hint: elementData.querySelector('[data-odk-attribute="data-odk-hint"]')?.dataset.odkHint || '',
+            dataType: elementData.querySelector('[data-odk-attribute="data-odk-data-type"]')?.dataset.odkDataType || 'string',
+            inputType: elementData.querySelector('[data-odk-attribute="data-odk-input-type"]')?.dataset.odkInputType || 'type_in',
+            inputTypeOld: elementData.querySelector('[data-odk-attribute="data-odk-input-type"]')?.dataset.odkInputTypeOld || 'type_in',
+            options: options,
+            optionIndex: 'custom'
+        };
+
+        this.#xform.editQuestion(params);
     }
 }

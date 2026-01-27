@@ -27,9 +27,7 @@ export function createLevelTemplate(config) {
                 <label class="odk-fb-toggle-label odk-fb-toggle-level-${levelWord}"></label>
                 <span class="odk-fb-element-data">
                     <span class="odk-fb-level-code" data-odk-type="text" data-odk-name="code"></span>
-                    <span class="odk-fb-level-title odk-fb-level-${levelWord}-title" data-odk-type="text" data-odk-name="title">
-                        [ Add ${levelName} ]
-                    </span>
+                    <span class="odk-fb-level-title odk-fb-level-${levelWord}-title" data-odk-type="text" data-odk-name="title">[ Add ${levelName} ]</span>
                 </span>
             </div>
             <div class="odk-fb-level-content ${nextLevelClass} odk-fb-dropzone"></div>
@@ -324,6 +322,79 @@ export function createConfirmModal(config = {}) {
     `;
 }
 
+/**
+ * Creates a custom options dialog template
+ * @param {Object} config - Dialog configuration
+ * @returns {string} HTML template string
+ */
+export function createOptionsDialog(config = {}) {
+    const {
+        title = 'Custom Options',
+        nameLabel = 'Option Set Name',
+        namePlaceholder = 'e.g., Colors, Sizes, Status...',
+        labelPlaceholder = 'Label',
+        valuePlaceholder = 'Value',
+        addLabel = 'Add Option',
+        cancelLabel = 'Cancel',
+        applyLabel = 'Apply'
+    } = config;
+
+    return `
+        <dialog class="odk-fb-options-dialog">
+            <div class="odk-fb-dialog-header">
+                <h3>${title}</h3>
+                <button type="button" class="odk-fb-dialog-close" aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="odk-fb-dialog-body">
+                <div class="odk-fb-options-title-field">
+                    <label for="odk-fb-options-title">${nameLabel}</label>
+                    <input type="text" id="odk-fb-options-title" class="odk-fb-options-title-input" placeholder="${namePlaceholder}">
+                </div>
+                <div class="odk-fb-options-header">
+                    <span class="odk-fb-options-col-label">${labelPlaceholder}</span>
+                    <span class="odk-fb-options-col-value">${valuePlaceholder}</span>
+                    <span class="odk-fb-options-col-action"></span>
+                </div>
+                <div class="odk-fb-options-list"></div>
+                <button type="button" class="odk-fb-btn odk-fb-btn-add-option">
+                    <svg viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                    </svg>
+                    ${addLabel}
+                </button>
+            </div>
+            <div class="odk-fb-dialog-footer">
+                <button type="button" class="odk-fb-btn odk-fb-btn-cancel">${cancelLabel}</button>
+                <button type="button" class="odk-fb-btn odk-fb-btn-primary odk-fb-btn-apply">${applyLabel}</button>
+            </div>
+        </dialog>
+    `;
+}
+
+/**
+ * Creates an option row template
+ * @param {Object} option - Option data
+ * @returns {string} HTML template string
+ */
+export function createOptionRow(option = {}) {
+    const { label = '', value = '' } = option;
+    return `
+        <div class="odk-fb-option-row">
+            <input type="text" class="odk-fb-option-label" placeholder="Label" value="${label}">
+            <input type="text" class="odk-fb-option-value" placeholder="Value" value="${value}">
+            <button type="button" class="odk-fb-btn-remove-option" aria-label="Remove option">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </button>
+        </div>
+    `;
+}
+
 export default {
     createLevelTemplate,
     createQuestionTemplate,
@@ -332,5 +403,7 @@ export default {
     createSelectTemplate,
     createToggleTemplate,
     createBuilderLayout,
-    createConfirmModal
+    createConfirmModal,
+    createOptionsDialog,
+    createOptionRow
 };

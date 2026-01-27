@@ -111,3 +111,18 @@ Then open http://localhost:5000/demo.html (port 8080 is typically taken)
 - **Change UI layout/templates**: Edit UIRenderer.js and templates.js
 - **Add/modify events**: Edit EventManager.js
 - **Change styles**: Edit styles.js (note: modal styles use hardcoded values since modal is appended to body, outside the CSS variable scope)
+
+## Planned Features
+
+- [x] **Copy XML to Clipboard**: Add a copy button to the top-right corner of the "View XML" modal so users can easily copy the generated XML
+- [x] **Custom Select Options**: Implemented per-question option editor for `select1` and `select` using a `<dialog>` element. Features:
+  - Add/edit/remove individual options
+  - Separate label (display text) and value (stored value)
+  - Predefined options still available (Yes/No, Gender, etc.)
+  - "+ Custom..." option opens dialog for creating custom options
+  - Custom options stored in `data-odk-custom-options` attribute as JSON
+
+## References
+
+- **ODK XForms Specification**: https://getodk.github.io/xforms-spec/ — Official spec for XForm structure, bindings, data types, and form controls
+- **Local XForms Reference**: `XFORMS_SPEC.md` — Comprehensive local documentation with examples, validation checklist, and builder-specific notes

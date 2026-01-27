@@ -137,6 +137,37 @@
             word-break: break-all;
         }
 
+        .demo-xml-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .demo-copy-btn {
+            background: #2a2a4a;
+            border: 1px solid #3a3a5a;
+            color: #a0ffa0;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .demo-copy-btn:hover {
+            background: #3a3a5a;
+            border-color: #4a4a6a;
+        }
+
+        .demo-copy-btn.copied {
+            background: #28a745;
+            border-color: #28a745;
+            color: white;
+        }
+
         .demo-close-btn {
             background: none;
             border: none;
@@ -238,7 +269,15 @@
     <div class="demo-xml-output" id="xml-output">
         <div class="demo-xml-header">
             <h4>Generated XForm XML</h4>
-            <button class="demo-close-btn" onclick="hideXml()">&times;</button>
+            <div class="demo-xml-actions">
+                <button class="demo-copy-btn" id="copy-xml-btn" onclick="copyXml()">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                        <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                    </svg>
+                    <span>Copy</span>
+                </button>
+                <button class="demo-close-btn" onclick="hideXml()">&times;</button>
+            </div>
         </div>
         <div class="demo-xml-content">
             <pre id="xml-content"></pre>
@@ -375,6 +414,26 @@
 
         window.hideXml = function() {
             document.getElementById('xml-output').classList.remove('open');
+        };
+
+        window.copyXml = function() {
+            const xmlContent = document.getElementById('xml-content').textContent;
+            const copyBtn = document.getElementById('copy-xml-btn');
+
+            navigator.clipboard.writeText(xmlContent).then(() => {
+                // Show success feedback
+                const originalText = copyBtn.querySelector('span').textContent;
+                copyBtn.classList.add('copied');
+                copyBtn.querySelector('span').textContent = 'Copied!';
+
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyBtn.querySelector('span').textContent = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                showNotification('Failed to copy to clipboard');
+            });
         };
 
         window.showNotification = function(message) {

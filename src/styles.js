@@ -830,6 +830,206 @@ const styles = `
         min-height: 300px;
     }
 }
+
+/* ==========================================================================
+   Options Dialog (using <dialog> element)
+   ========================================================================== */
+
+.odk-fb-options-dialog {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    padding: 0;
+    min-width: 400px;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow: hidden;
+    /* Center the dialog */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+}
+
+.odk-fb-options-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Title input for naming the option set */
+.odk-fb-options-title-field {
+    margin-bottom: 16px;
+}
+
+.odk-fb-options-title-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.odk-fb-options-title-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.odk-fb-options-title-field input:focus {
+    outline: none;
+    border-color: #4a90d9;
+    box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.1);
+}
+
+.odk-fb-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+.odk-fb-dialog-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.odk-fb-dialog-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+.odk-fb-dialog-close:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.odk-fb-dialog-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    max-height: 50vh;
+}
+
+.odk-fb-options-header {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.odk-fb-options-col-label {
+    flex: 1;
+}
+
+.odk-fb-options-col-value {
+    flex: 1;
+}
+
+.odk-fb-options-col-action {
+    width: 32px;
+}
+
+.odk-fb-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.odk-fb-option-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.odk-fb-option-row input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: border-color 0.15s ease;
+}
+
+.odk-fb-option-row input:focus {
+    outline: none;
+    border-color: #4a90d9;
+    box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.1);
+}
+
+.odk-fb-btn-remove-option {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+.odk-fb-btn-remove-option:hover {
+    background: #fee;
+    color: #d33;
+}
+
+.odk-fb-btn-add-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+    background: #fafafa;
+    color: #666;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.odk-fb-btn-add-option:hover {
+    background: #f0f0f0;
+    border-color: #999;
+    color: #333;
+}
+
+.odk-fb-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px 20px;
+    border-top: 1px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+.odk-fb-btn-apply {
+    min-width: 80px;
+}
 `;
 
 /**

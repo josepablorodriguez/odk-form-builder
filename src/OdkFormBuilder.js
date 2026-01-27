@@ -50,8 +50,12 @@ const DEFAULT_CONFIG = {
             { value: 'select_one', label: 'Single Choice', short: 'Select One' },
             { value: 'select_multiple', label: 'Multiple Choice', short: 'Select Multi' }
         ],
-        'data-odk-select-one': [],
-        'data-odk-select-multiple': []
+        'data-odk-select-one': [
+            { value: 'custom', label: '+ Custom...', short: 'Custom', isCustomTrigger: true }
+        ],
+        'data-odk-select-multiple': [
+            { value: 'custom', label: '+ Custom...', short: 'Custom', isCustomTrigger: true }
+        ]
     },
 
     // Labels (for i18n)
@@ -71,8 +75,16 @@ const DEFAULT_CONFIG = {
         readonly: 'Read Only',
         delete: 'Delete',
         cancel: 'Cancel',
+        apply: 'Apply',
         confirmDelete: 'Are you sure you want to delete this element?',
-        cannotUndo: 'This action cannot be undone.'
+        cannotUndo: 'This action cannot be undone.',
+        // Options dialog
+        customOptions: 'Custom Options',
+        optionSetName: 'Option Set Name',
+        optionSetNamePlaceholder: 'e.g., Colors, Sizes, Status...',
+        optionLabel: 'Label',
+        optionValue: 'Value',
+        addOption: 'Add Option'
     },
 
     // Callbacks
@@ -105,6 +117,21 @@ export default class OdkFormBuilder {
         }
         if (config.metadata) {
             this.#config.metadata = { ...DEFAULT_CONFIG.metadata, ...config.metadata };
+
+            // Ensure "Custom..." option is always at the end of select arrays
+            const customOption = { value: 'custom', label: '+ Custom...', short: 'Custom', isCustomTrigger: true };
+
+            // For select-one: prepend user options, append custom
+            if (config.metadata['data-odk-select-one']) {
+                const userOptions = config.metadata['data-odk-select-one'].filter(o => o.value !== 'custom');
+                this.#config.metadata['data-odk-select-one'] = [...userOptions, customOption];
+            }
+
+            // For select-multiple: prepend user options, append custom
+            if (config.metadata['data-odk-select-multiple']) {
+                const userOptions = config.metadata['data-odk-select-multiple'].filter(o => o.value !== 'custom');
+                this.#config.metadata['data-odk-select-multiple'] = [...userOptions, customOption];
+            }
         }
         if (config.labels) {
             this.#config.labels = { ...DEFAULT_CONFIG.labels, ...config.labels };
@@ -212,6 +239,63 @@ export default class OdkFormBuilder {
             version: this.#xform.getVersion(),
             title: this.#xform.getTitle()
         };
+    }
+
+    /**
+     * Add a custom option set to the metadata
+     * @param {string} type - 'select_one' or 'select_multiple'
+     * @param {Object} optionSet - { title, options: [{label, value}] }
+     * @returns {string} The value/id of the new option set
+     */
+    addCustomOptionSet(type, optionSet) {
+        const metadataKey = type === 'select_one'
+            ? 'data-odk-select-one'
+            : 'data-odk-select-multiple';
+
+        const metadata = this.#config.metadata[metadataKey];
+        if (!metadata) return null;
+
+        // Generate a unique value for this option set
+        const existingValues = metadata.map(o => o.value).filter(v => v !== 'custom');
+        const maxValue = existingValues.reduce((max, v) => {
+            const num = parseInt(v, 10);
+            return isNaN(num) ? max : Math.max(max, num);
+        }, -1);
+        const newValue = String(maxValue + 1);
+
+        // Create the items string (comma-separated values)
+        const items = optionSet.options.map(o => o.value).join(',');
+
+        // Create new option set entry
+        const newOptionSet = {
+            value: newValue,
+            label: optionSet.title,
+            short: optionSet.title,
+            items: items,
+            customOptions: optionSet.options // Store full options for label/value pairs
+        };
+
+        // Insert before the "custom" option (which should be last)
+        const customIndex = metadata.findIndex(o => o.value === 'custom');
+        if (customIndex > -1) {
+            metadata.splice(customIndex, 0, newOptionSet);
+        } else {
+            metadata.push(newOptionSet);
+        }
+
+        if (this.#config.debug) {
+            console.log('[OdkFormBuilder] Added custom option set:', newOptionSet);
+        }
+
+        return newValue;
+    }
+
+    /**
+     * Get the config (for internal use by EventManager)
+     * @returns {Object}
+     */
+    getConfig() {
+        return this.#config;
     }
 
     /**

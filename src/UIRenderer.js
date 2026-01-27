@@ -10,7 +10,9 @@ import {
     createSelectTemplate,
     createToggleTemplate,
     createBuilderLayout,
-    createConfirmModal
+    createConfirmModal,
+    createOptionsDialog,
+    createOptionRow
 } from './templates.js';
 
 export default class UIRenderer {
@@ -20,12 +22,14 @@ export default class UIRenderer {
     #panel;
     #counters;
     #inputCounter;
+    #optionsDialog;
 
     constructor(config) {
         this.#config = config;
         this.#container = null;
         this.#canvas = null;
         this.#panel = null;
+        this.#optionsDialog = null;
         this.#counters = {
             level_one: 0,
             level_two: 0,
@@ -342,7 +346,7 @@ export default class UIRenderer {
                 case 'text':
                     input = this.#createTextInput({
                         name,
-                        value: dataField.textContent,
+                        value: dataField.textContent.trim(),
                         attribute
                     });
                     break;
@@ -507,11 +511,27 @@ export default class UIRenderer {
 
         // Add options
         if (Array.isArray(options)) {
-            options.forEach(opt => {
+            options.forEach((opt, index) => {
+                // Add separator before custom option (if it's marked as custom trigger)
+                if (opt.isCustomTrigger && index > 0) {
+                    const separator = document.createElement('option');
+                    separator.disabled = true;
+                    separator.textContent = '──────────';
+                    separator.style.color = '#999';
+                    select.appendChild(separator);
+                }
+
                 const option = document.createElement('option');
                 option.value = opt.value;
                 option.textContent = opt.short || opt.label;
                 if (opt.value === value) option.selected = true;
+
+                // Style custom option differently
+                if (opt.isCustomTrigger) {
+                    option.style.fontStyle = 'italic';
+                    option.style.color = '#0066cc';
+                }
+
                 select.appendChild(option);
             });
         }
@@ -544,5 +564,177 @@ export default class UIRenderer {
 
     #toCamelCase(str) {
         return str.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
+    }
+
+    // =========================================================================
+    // Options Dialog Methods
+    // =========================================================================
+
+    /**
+     * Create and append the options dialog to the container
+     */
+    createOptionsDialog() {
+        if (this.#optionsDialog) return this.#optionsDialog;
+
+        const labels = this.#config.labels || {};
+        const dialogHtml = createOptionsDialog({
+            title: labels.customOptions || 'Custom Options',
+            nameLabel: labels.optionSetName || 'Option Set Name',
+            namePlaceholder: labels.optionSetNamePlaceholder || 'e.g., Colors, Sizes, Status...',
+            labelPlaceholder: labels.optionLabel || 'Label',
+            valuePlaceholder: labels.optionValue || 'Value',
+            addLabel: labels.addOption || 'Add Option',
+            cancelLabel: labels.cancel || 'Cancel',
+            applyLabel: labels.apply || 'Apply'
+        });
+
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = dialogHtml;
+        this.#optionsDialog = wrapper.firstElementChild;
+        document.body.appendChild(this.#optionsDialog);
+
+        return this.#optionsDialog;
+    }
+
+    /**
+     * Get the options dialog element
+     * @returns {HTMLDialogElement}
+     */
+    getOptionsDialog() {
+        return this.#optionsDialog;
+    }
+
+    /**
+     * Show the options dialog with existing options
+     * @param {Array} options - Array of {label, value} objects
+     * @param {string} title - Title/name for the option set
+     * @param {Function} onApply - Callback when options are applied
+     */
+    showOptionsDialog(options = [], title = '', onApply = null) {
+        const dialog = this.createOptionsDialog();
+        const list = dialog.querySelector('.odk-fb-options-list');
+        const titleInput = dialog.querySelector('.odk-fb-options-title-input');
+
+        // Clear existing rows
+        list.innerHTML = '';
+
+        // Set title
+        if (titleInput) {
+            titleInput.value = title || '';
+        }
+
+        // Add existing options or one empty row
+        if (options.length > 0) {
+            options.forEach(opt => this.addOptionRow(opt));
+        } else {
+            this.addOptionRow();
+        }
+
+        // Store callback
+        dialog._onApply = onApply;
+
+        // Show dialog and focus title if empty
+        dialog.showModal();
+        if (titleInput && !title) {
+            titleInput.focus();
+        }
+    }
+
+    /**
+     * Hide the options dialog
+     */
+    hideOptionsDialog() {
+        if (this.#optionsDialog) {
+            this.#optionsDialog.close();
+        }
+    }
+
+    /**
+     * Add an option row to the dialog
+     * @param {Object} option - Option data {label, value}
+     */
+    addOptionRow(option = { label: '', value: '' }) {
+        const dialog = this.#optionsDialog;
+        if (!dialog) return;
+
+        const list = dialog.querySelector('.odk-fb-options-list');
+        const rowHtml = createOptionRow(option);
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = rowHtml;
+        const row = wrapper.firstElementChild;
+        list.appendChild(row);
+
+        // Focus the label input if empty
+        if (!option.label) {
+            row.querySelector('.odk-fb-option-label').focus();
+        }
+
+        return row;
+    }
+
+    /**
+     * Remove an option row from the dialog
+     * @param {HTMLElement} row - The row element to remove
+     */
+    removeOptionRow(row) {
+        const dialog = this.#optionsDialog;
+        if (!dialog) return;
+
+        const list = dialog.querySelector('.odk-fb-options-list');
+        row.remove();
+
+        // Ensure at least one row exists
+        if (list.children.length === 0) {
+            this.addOptionRow();
+        }
+    }
+
+    /**
+     * Get all options from the dialog
+     * @returns {Array} Array of {label, value} objects
+     */
+    getDialogOptions() {
+        const dialog = this.#optionsDialog;
+        if (!dialog) return [];
+
+        const rows = dialog.querySelectorAll('.odk-fb-option-row');
+        const options = [];
+
+        rows.forEach(row => {
+            const label = row.querySelector('.odk-fb-option-label').value.trim();
+            const value = row.querySelector('.odk-fb-option-value').value.trim();
+
+            // Only include rows with at least a label or value
+            if (label || value) {
+                options.push({
+                    label: label || value, // Use value as label if label is empty
+                    value: value || label  // Use label as value if value is empty
+                });
+            }
+        });
+
+        return options;
+    }
+
+    /**
+     * Get the title/name from the dialog
+     * @returns {string} The option set title
+     */
+    getDialogTitle() {
+        const dialog = this.#optionsDialog;
+        if (!dialog) return '';
+
+        const titleInput = dialog.querySelector('.odk-fb-options-title-input');
+        return titleInput ? titleInput.value.trim() : '';
+    }
+
+    /**
+     * Destroy the options dialog
+     */
+    destroyOptionsDialog() {
+        if (this.#optionsDialog) {
+            this.#optionsDialog.remove();
+            this.#optionsDialog = null;
+        }
     }
 }
